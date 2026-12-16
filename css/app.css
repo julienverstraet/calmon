@@ -1,0 +1,467 @@
+/* ===========================================================
+   Calm'On — feuille de style
+   Quatrième application de la suite Com'Pass, après Pictool, Com'On
+   et Time'On.
+
+   Palette et thème repris de Time'On, pour que les quatre applications
+   se ressemblent d'un coup d'œil. Une différence de fond, pourtant :
+   ici l'écran appartient au jouet. L'interface se réduit à une bande
+   en haut, et tout le reste est le canvas.
+   =========================================================== */
+
+:root {
+  /* ---- Couleurs de la marque ----
+     Un bleu ardoise franchement moins saturé que les trois autres
+     applications : la carte de l'application calme est celle qui crie le
+     moins. Elles ne changent pas avec le thème. */
+  --marque-1: #4A6E99;
+  --marque-2: #A8C4DE;
+
+  --fond:    #1D2733;
+  --plateau: #2B3847;
+
+  --rayon: 14px;
+
+  /* encoches iPhone / barres système */
+  --safe-haut:   env(safe-area-inset-top, 0px);
+  --safe-bas:    env(safe-area-inset-bottom, 0px);
+  --safe-gauche: env(safe-area-inset-left, 0px);
+  --safe-droite: env(safe-area-inset-right, 0px);
+
+  /* ---- Interface : ces couleurs-là changent avec le thème ---- */
+  --ui-texte:            #F2F6FA;
+  --ui-texte-doux:       #A9BCD2;
+  --ui-texte-faible:     #8FA3BA;
+  --ui-texte-fort:       #C2D2E3;
+  --ui-bord:             #3A4A5E;
+  --ui-bouton:           #42546B;
+  --ui-bouton-bord:      #55687F;
+  --ui-bouton-bord-fort: #8FA8C4;
+  --ui-choisi:           #A8C4DE;   /* le jouet en cours, le réglage retenu */
+  --ui-note:             #FFC56B;
+  --ui-focus:            #FFD400;
+  --voile:               rgba(0, 0, 0, .6);
+
+  --sur-couleur:         #FFFFFF;
+
+  color-scheme: dark;
+}
+
+/* ---------- Thème clair ----------
+   On ne touche qu'à l'interface. Les couleurs des jouets, elles, sont
+   décidées dans le code de chaque jouet : ce sont des matières, pas des
+   éléments d'interface, et une matière ne change pas de couleur parce
+   qu'on a allumé la lumière. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="sombre"]) {
+    --fond:                #EEF2F6;
+    --plateau:             #FFFFFF;
+    --ui-texte:            #16202B;
+    --ui-texte-doux:       #51637A;
+    --ui-texte-faible:     #64788E;
+    --ui-texte-fort:       #22303F;
+    --ui-bord:             #C8D4E0;
+    --ui-bouton:           #DCE5EE;
+    --ui-bouton-bord:      #AFC0D0;
+    --ui-bouton-bord-fort: #7A8FA6;
+    --ui-choisi:           #4A6E99;
+    --ui-note:             #8A5200;
+    --voile:               rgba(0, 0, 0, .35);
+    color-scheme: light;
+  }
+}
+
+/* choix explicite de l'utilisateur : il l'emporte sur celui du système */
+:root[data-theme="clair"] {
+  --fond:                #EEF2F6;
+  --plateau:             #FFFFFF;
+  --ui-texte:            #16202B;
+  --ui-texte-doux:       #51637A;
+  --ui-texte-faible:     #64788E;
+  --ui-texte-fort:       #22303F;
+  --ui-bord:             #C8D4E0;
+  --ui-bouton:           #DCE5EE;
+  --ui-bouton-bord:      #AFC0D0;
+  --ui-bouton-bord-fort: #7A8FA6;
+  --ui-choisi:           #4A6E99;
+  --ui-note:             #8A5200;
+  --voile:               rgba(0, 0, 0, .35);
+  color-scheme: light;
+}
+
+/* ---------- Base ---------- */
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--ui-texte);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+
+  /* L'application tient dans l'écran et ne défile jamais : sous le doigt
+     d'un geste continu, un défilement — même d'un pixel — casse le jouet.
+     overscroll-behavior coupe en plus le rebond élastique et le
+     « tirer pour recharger » des navigateurs mobiles. */
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  overscroll-behavior: none;
+  padding-left: var(--safe-gauche);
+  padding-right: var(--safe-droite);
+}
+
+button { font: inherit; color: inherit; }
+
+/* Un seul anneau de focus pour toute l'application, bien visible : les
+   réglages et le sélecteur doivent rester atteignables au clavier. */
+:focus-visible { outline: 3px solid var(--ui-focus); outline-offset: 2px; }
+
+/* ---------- En-tête ---------- */
+
+.entete {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: calc(var(--safe-haut) + 8px) 12px 8px;
+  border-bottom: 1px solid var(--ui-bord);
+  background: var(--plateau);
+}
+
+.marque { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.marque svg { display: block; width: 32px; height: 32px; border-radius: 9px; flex: none; }
+.marque-nom {
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: -.01em;
+  line-height: 1.15;
+  min-width: 0;
+}
+.marque-nom small {
+  display: block;
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: .02em;
+  color: var(--ui-texte-faible);
+}
+
+/* Lien vers l'accueil de la suite — balisage et règle repris de Time'On. */
+.lien-compass {
+  margin-left: auto;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px 6px 7px;
+  border: 2px solid var(--ui-bord);
+  border-radius: 12px;
+  background: var(--ui-bouton);
+  color: var(--ui-texte-doux);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.lien-compass svg { display: block; border-radius: 5px; }
+.lien-compass:hover { color: var(--ui-texte); border-color: var(--ui-bouton-bord-fort); }
+.lien-compass:active { transform: scale(0.95); }
+
+/* Les boutons de l'en-tête. Ils ne descendent jamais sous 24 × 24 px
+   (WCAG 2.2, critère 2.5.8) ; 40 px laisse de la marge tout en restant
+   discret en haut d'écran. */
+.btn-entete {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px; height: 40px;
+  border: 2px solid var(--ui-bouton-bord);
+  border-radius: 11px;
+  background: var(--ui-bouton);
+  color: var(--ui-texte-doux);
+  cursor: pointer;
+}
+.btn-entete:hover { color: var(--ui-texte); border-color: var(--ui-bouton-bord-fort); }
+.btn-entete:active { transform: scale(0.95); }
+/* Sans cette remise à zéro, la marge automatique du lien Com'Pass et celle
+   du premier bouton se partagent l'espace et le lien flotte au milieu. */
+.lien-compass + .btn-entete { margin-left: 0; }
+
+/* Sur un téléphone, la place en haut est comptée : le sous-titre de la
+   marque et le mot « Com'Pass » cèdent la leur au sélecteur. */
+@media (max-width: 560px) {
+  .lien-compass span { display: none; }
+  .lien-compass { padding: 6px 7px; }
+}
+@media (max-width: 420px) {
+  .marque-nom small { display: none; }
+}
+
+/* ---------- Le sélecteur de jouets ----------
+   Permanent, toujours au même endroit, et loin de la zone de jeu : en plein
+   geste, rien d'utile ne doit se trouver sous le doigt. */
+
+.jouets {
+  flex: none;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--plateau);
+  border-bottom: 1px solid var(--ui-bord);
+}
+
+.jouet {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  /* 44 × 44 px au minimum malgré la discrétion : c'est la cible que l'on
+     touche entre deux jouets, parfois d'un geste imprécis. */
+  min-width: 56px;
+  min-height: 44px;
+  padding: 5px 9px 4px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ui-texte-faible);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.jouet canvas {
+  display: block;
+  width: 34px; height: 34px;
+  border-radius: 8px;
+  background: var(--fond);
+}
+.jouet:hover { color: var(--ui-texte-doux); border-color: var(--ui-bord); }
+.jouet[aria-pressed="true"] {
+  color: var(--ui-texte);
+  border-color: var(--ui-choisi);
+  background: var(--ui-bouton);
+}
+
+/* ---------- La scène ----------
+   Tout ce qui reste de l'écran appartient au jouet. */
+
+.scene {
+  flex: 1 1 auto;
+  position: relative;
+  min-height: 0;
+  padding-bottom: var(--safe-bas);
+}
+
+#toile {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  /* Sans cette ligne, la page défile sous le doigt et les trois jouets sont
+     inutilisables au doigt. C'est le piège classique de tout ce qui se
+     pilote au glissement. */
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: crosshair;
+}
+
+/* ---------- Le panneau des réglages ---------- */
+
+dialog.panneau {
+  width: min(560px, calc(100vw - 20px));
+  max-height: calc(100svh - 24px);
+  padding: 0;
+  border: 2px solid var(--ui-bord);
+  border-radius: var(--rayon);
+  background: var(--plateau);
+  color: var(--ui-texte);
+}
+dialog.panneau::backdrop { background: var(--voile); }
+
+.panneau-corps {
+  padding: 16px 16px calc(var(--safe-bas) + 16px);
+  overflow: auto;
+  max-height: calc(100svh - 28px);
+}
+.panneau h2 { margin: 0 0 4px; font-size: 20px; }
+.panneau .aide { margin: 8px 0 0; font-size: 13px; color: var(--ui-texte-faible); }
+
+.groupe {
+  margin: 0 0 12px;
+  padding: 12px;
+  border: 2px solid var(--ui-bord);
+  border-radius: 12px;
+}
+.groupe legend {
+  padding: 0 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ui-texte-fort);
+}
+
+/* Trois choix côte à côte, pas un curseur : on désigne un réglage, on ne
+   le dose pas. Des vrais boutons radio dessous, donc le clavier et les
+   lecteurs d'écran les parcourent sans rien de particulier à écrire. */
+.segments { display: flex; gap: 8px; flex-wrap: wrap; }
+.segments label { flex: 1 1 auto; min-width: 92px; }
+.segments input {
+  position: absolute;
+  width: 1px; height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.segments span {
+  /* En ligne, et non en grille : chaque choix porte une image avant son mot,
+     et la coche du réglage retenu vient encore avant. Une grille les poserait
+     chacun sur sa propre rangée. */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 2px solid var(--ui-bouton-bord);
+  border-radius: 10px;
+  background: var(--ui-bouton);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.segments span:hover { border-color: var(--ui-bouton-bord-fort); }
+.segments input:checked + span {
+  border-color: var(--ui-choisi);
+  box-shadow: inset 0 0 0 1px var(--ui-choisi);
+  color: var(--ui-texte);
+}
+/* Et une coche, pas seulement une bordure plus claire : le réglage retenu ne
+   doit pas se reconnaître à la seule couleur (WCAG 1.4.1). */
+.segments input:checked + span::before {
+  content: "\2713";
+  font-weight: 700;
+}
+
+/* ---------- Les images des réglages ----------
+   Le panneau doit pouvoir se lire sans savoir lire : chaque choix porte une
+   image autant qu'un mot. Les icônes sont dessinées en SVG dans la page, et
+   les pastilles de couleur en CSS — rien n'est téléchargé. */
+
+.segments .ico, .btn .ico {
+  flex: none;
+  width: 19px;
+  height: 19px;
+  display: block;
+}
+
+.segments .pastille {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  /* Un liseré neutre : sans lui, la pastille jaune disparaît en thème clair
+     et la pastille grise en thème sombre. */
+  box-shadow: inset 0 0 0 1px rgba(128, 142, 158, .55);
+}
+
+/* Les teintes des pastilles sont celles des familles de profil.js, prises au
+   milieu de leur gamme : la pastille montre la couleur, elle ne la décrit
+   pas. */
+.t-bleu   { background: hsl(212, 45%, 58%); }
+.t-vert   { background: hsl(148, 42%, 48%); }
+.t-jaune  { background: hsl(46, 68%, 54%); }
+.t-orange { background: hsl(24, 68%, 55%); }
+.t-rose   { background: hsl(338, 50%, 62%); }
+.t-violet { background: hsl(272, 42%, 62%); }
+.t-gris   { background: hsl(214, 8%, 62%); }
+/* « Toutes » : plusieurs couleurs dans la même pastille, puisque c'est
+   exactement ce que ce choix veut dire. */
+.t-toutes {
+  background: conic-gradient(
+    hsl(46, 68%, 56%), hsl(148, 42%, 50%), hsl(212, 45%, 58%),
+    hsl(272, 42%, 62%), hsl(338, 50%, 62%), hsl(24, 68%, 56%), hsl(46, 68%, 56%));
+}
+/* Douces et vives : la même teinte, à deux saturations. La différence entre
+   les deux réglages est précisément celle-là. */
+.p-douces { background: hsl(212, 24%, 62%); }
+.p-vives  { background: hsl(212, 72%, 52%); }
+/* L'anneau de focus doit rester visible alors que la case, elle, ne l'est
+   pas : sans cette règle, la navigation au clavier devient invisible. */
+.segments input:focus-visible + span { outline: 3px solid var(--ui-focus); outline-offset: 2px; }
+
+/* Huit familles de teintes : des pavés plus étroits, pour qu'elles tiennent
+   en trois rangées plutôt qu'en huit lignes — mais assez larges pour la
+   pastille, la coche et le mot. */
+.segments-teinte label { flex: 1 1 96px; min-width: 96px; }
+
+/* L'aperçu : les vignettes des trois jouets, dans le panneau même, parce que
+   le panneau recouvre le sélecteur. */
+.apercu {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.apercu canvas {
+  display: block;
+  width: 46px; height: 46px;
+  border: 2px solid var(--ui-bord);
+  border-radius: 10px;
+  background: var(--fond);
+}
+
+.essai { margin-top: 10px; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 2px solid var(--ui-bouton-bord);
+  border-radius: 10px;
+  background: var(--ui-bouton);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn:hover { border-color: var(--ui-bouton-bord-fort); }
+.btn:active { transform: scale(0.97); }
+
+.panneau-pied {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-top: 6px;
+  padding-top: 14px;
+  border-top: 1px solid var(--ui-bord);
+}
+.panneau-pied .pousse { margin-left: auto; }
+
+.note {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: var(--ui-note);
+}
+
+/* ---------- Mouvement réduit ----------
+   Toute l'application est mouvement : la préférence ne peut pas vouloir dire
+   « enlève le mouvement », sinon il ne reste rien. Elle porte sur les
+   animations subies — transitions, effets d'interface — pas sur un contenu
+   que la personne a délibérément lancé. On la respecte donc ici, et dans le
+   code elle fait démarrer le profil sur « lent » au lieu de désactiver les
+   jouets. */
+@media (prefers-reduced-motion: reduce) {
+  .btn:active, .btn-entete:active, .lien-compass:active { transform: none; }
+}

@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1D2733">
+<meta name="description" content="Calm'On : trois jouets sensoriels pour redescendre. Rien à installer, aucun compte, aucune donnée qui sort de l'appareil, aucune publicité.">
+<title>Calm'On</title>
+<!-- Logo de Calm'On dans l'onglet : un SVG en ligne, donc pas de fichier à
+     charger et un rendu net à toutes les tailles. Il fonctionne aussi au
+     double-clic, en file://, où un fichier d'icône séparé peut être refusé. -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x1=%270%27 y1=%270%27 x2=%271%27 y2=%271%27%3E%3Cstop offset=%270%27 stop-color=%27%234A6E99%27/%3E%3Cstop offset=%271%27 stop-color=%27%23A8C4DE%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2732%27 height=%2732%27 rx=%279%27 fill=%27url(%23g)%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%279.3%27 fill=%27white%27/%3E%3Cpath d=%27M9.8 21.4 Q16 13.2 22.2 21.4 Z%27 fill=%27%234A6E99%27/%3E%3Ccircle cx=%2713.2%27 cy=%2710.4%27 r=%27.95%27 fill=%27%234A6E99%27/%3E%3Ccircle cx=%2716%27 cy=%278.6%27 r=%271.05%27 fill=%27%234A6E99%27/%3E%3Ccircle cx=%2718.9%27 cy=%2710.9%27 r=%27.9%27 fill=%27%234A6E99%27/%3E%3C/svg%3E">
+
+<!-- « Ajouter à l'écran d'accueil » : en mode autonome, la page s'ouvre sans
+     aucun habillage de navigateur. C'est le seul chemin vers le plein écran
+     sur iPhone, où requestFullscreen n'existe pas. Ce n'est pas une
+     installation : rien ne passe par un magasin, et l'application marche à
+     l'identique sans ce raccourci. -->
+<link rel="manifest" href="manifeste.webmanifest?v=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Calm'On">
+<link rel="apple-touch-icon" href="icone-180.png?v=1">
+
+<!-- Le numéro de version force le navigateur à recharger le fichier quand il
+     change, au lieu de garder celui qu'il a en cache. GitHub Pages sert les
+     fichiers avec Cache-Control: max-age=600 : sans ce numéro, une mise en
+     ligne s'affiche cassée pendant dix minutes pour qui a déjà visité le site.
+     Même numéro sur la feuille de style et sur tous les scripts, en bas de
+     page : à incrémenter partout d'un coup à chaque mise en ligne, comme
+     dans Pictool, Com'On et Time'On. -->
+<link rel="stylesheet" href="css/app.css?v=1">
+</head>
+<body>
+
+<!-- ===== En-tête : tout ce qui s'adresse à celui qui prépare, en haut, en
+     retrait de la zone du pouce. Le jouet, lui, occupe tout le reste. ===== -->
+<header class="entete">
+  <div class="marque">
+    <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="calmon-fond" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#4A6E99"/>
+          <stop offset="1" stop-color="#A8C4DE"/>
+        </linearGradient>
+      </defs>
+      <rect width="32" height="32" rx="9" fill="url(#calmon-fond)"/>
+      <circle cx="16" cy="16" r="9.3" fill="#fff"/>
+      <path d="M9.8 21.4 Q16 13.2 22.2 21.4 Z" fill="#4A6E99"/>
+      <circle cx="13.2" cy="10.4" r=".95" fill="#4A6E99"/>
+      <circle cx="16" cy="8.6" r="1.05" fill="#4A6E99"/>
+      <circle cx="18.9" cy="10.9" r=".9" fill="#4A6E99"/>
+    </svg>
+    <span class="marque-nom">Calm'On<small>trois jouets pour redescendre</small></span>
+  </div>
+
+  <!-- Com'Pass : l'accueil de la suite, d'où l'on atteint aussi les trois
+       autres applications. Le title dit où le lien emmène. -->
+  <a class="lien-compass" href="https://julienverstraet.github.io/"
+     aria-label="Com'Pass, l'accueil des applications"
+     title="Com'Pass, l'accueil des applications : de là, on rejoint aussi Pictool, pour fabriquer des supports visuels, Com'On, pour parler avec des images, et Time'On, pour montrer le temps qui reste">
+    <svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="compass-fond" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#A73A64"/>
+          <stop offset=".5" stop-color="#6B4FD0"/>
+          <stop offset="1" stop-color="#52C6EA"/>
+        </linearGradient>
+      </defs>
+      <rect width="32" height="32" rx="9" fill="url(#compass-fond)"/>
+      <path d="M11.5 22.3 L9 28.8 L16.3 23.4 Z" fill="#fff"/>
+      <circle cx="16" cy="14.8" r="9.3" fill="#fff"/>
+      <path d="M20.24 10.56 L17.48 16.28 L14.52 13.32 Z" fill="#ED8B00"/>
+      <path d="M11.76 19.04 L17.48 16.28 L14.52 13.32 Z" fill="#1C9C4D"/>
+    </svg>
+    <span>Com'Pass</span>
+  </a>
+
+  <button type="button" class="btn-entete" id="btn-theme" aria-label="Passer en thème clair">
+    <svg id="icone-soleil" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" focusable="false">
+      <circle cx="12" cy="12" r="4.6" fill="currentColor"/>
+      <path d="M12 1.6v3.1M12 19.3v3.1M1.6 12h3.1M19.3 12h3.1M4.7 4.7l2.2 2.2M17.1 17.1l2.2 2.2M19.3 4.7l-2.2 2.2M6.9 17.1l-2.2 2.2"
+            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <svg id="icone-lune" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" focusable="false" hidden>
+      <path d="M20.5 15.2A9 9 0 0 1 8.8 3.5a9 9 0 1 0 11.7 11.7Z" fill="currentColor"/>
+    </svg>
+  </button>
+
+  <!-- Plein écran : masqué là où il ne marche pas, plutôt qu'offert sans
+       effet. Sur iPhone, document.fullscreenEnabled renvoie false — Safari
+       n'y autorise le plein écran que pour les vidéos. Le chemin de
+       remplacement y est « ajouter à l'écran d'accueil ». -->
+  <button type="button" class="btn-entete" id="btn-plein" aria-label="Plein écran" hidden>
+    <svg id="icone-plein" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" focusable="false">
+      <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"
+            fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <svg id="icone-reduit" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" focusable="false" hidden>
+      <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"
+            fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+  <!-- Accès au profil sensoriel : discret, mais jamais sous 24 × 24 px. -->
+  <button type="button" class="btn-entete" id="btn-profil" aria-label="Réglages">
+    <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" focusable="false">
+      <!-- Des curseurs de réglage, pas une roue dentée : à côté du soleil du
+           bouton de thème, une roue dentée se confond avec lui à cette taille. -->
+      <path d="M3.4 7.5h8.2M16.8 7.5h3.8M3.4 16.5h3.8M12.4 16.5h8.2"
+            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="14.2" cy="7.5" r="2.6" fill="currentColor"/>
+      <circle cx="9.8" cy="16.5" r="2.6" fill="currentColor"/>
+    </svg>
+  </button>
+</header>
+
+<!-- ===== Le sélecteur de jouets =====
+     Discret, permanent, et toujours au même endroit dans les trois jouets :
+     même geste à chaque fois. Il est ici, loin de la zone de jeu, pour ne pas
+     être touché par accident en plein geste.
+
+     Son contenu est construit par app.js à partir du registre des jouets, et
+     chaque vignette est dessinée par le jouet lui-même : ainsi un quatrième
+     jouet ne coûte toujours qu'un fichier, et aucune icône n'est
+     téléchargée. ===== -->
+<nav class="jouets" id="jouets" aria-label="Choisir un jouet"></nav>
+
+<main class="scene">
+  <!-- Un canvas n'est pas lisible par un lecteur d'écran, et il n'y a rien à
+       y lire. On lui donne un nom qui décrit ce que c'est, et on ne prétend
+       pas le rendre navigable. Le nom est mis à jour à chaque changement de
+       jouet par app.js. -->
+  <canvas id="toile" role="img" aria-label="Zone de jeu"></canvas>
+</main>
+
+<!-- ===== Le profil sensoriel =====
+     Quatre réglages sensoriels et une famille de teintes, communs aux trois
+     jouets. On les règle une fois, avant de tendre l'appareil — jamais
+     pendant l'usage.
+
+     Chaque choix porte une image autant qu'un mot : le panneau doit pouvoir
+     se lire sans savoir lire. Les images sont dessinées ici, en SVG, et non
+     téléchargées. ===== -->
+<dialog class="panneau" id="panneau-profil" aria-label="Réglages">
+  <div class="panneau-corps">
+    <h2>Réglages</h2>
+    <p class="aide">
+      Les mêmes pour les trois jouets. À régler une fois, tranquillement,
+      avant de s'en servir.
+    </p>
+
+    <fieldset class="groupe">
+      <legend>Intensité</legend>
+      <div class="segments" id="seg-intensite">
+        <label><input type="radio" name="intensite" value="lent"><span>
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M10 7l4 5-4 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>lent</span></label>
+        <label><input type="radio" name="intensite" value="moyen"><span>
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M6 7l4 5-4 5M14 7l4 5-4 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>moyen</span></label>
+        <label><input type="radio" name="intensite" value="vif"><span>
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M3 7l4 5-4 5M11 7l4 5-4 5M19 7l4 5-4 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>vif</span></label>
+      </div>
+      <p class="aide">Le même jouet à demi-vitesse est une autre expérience.</p>
+    </fieldset>
+
+    <fieldset class="groupe">
+      <legend>Son</legend>
+      <div class="segments" id="seg-son">
+        <label><input type="radio" name="son" value="eteint"><span>
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4 9.5h3.2L11.5 6v12L7.2 14.5H4z" fill="currentColor"/>
+            <path d="M15 9.5l5 5M20 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>éteint</span></label>
+        <label><input type="radio" name="son" value="doux"><span>
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4 9.5h3.2L11.5 6v12L7.2 14.5H4z" fill="currentColor"/>
+            <path d="M15 9.6a3.6 3.6 0 0 1 0 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>doux</span></label>
+        <label><input type="radio" name="son" value="moyen"><span>
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4 9.5h3.2L11.5 6v12L7.2 14.5H4z" fill="currentColor"/>
+            <path d="M15 9.6a3.6 3.6 0 0 1 0 4.8M18.2 7a7.4 7.4 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>moyen</span></label>
+      </div>
+      <div class="essai">
+        <button type="button" class="btn" id="btn-essai">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M8 5l12 7-12 7z" fill="currentColor"/>
+          </svg>Écouter un essai
+        </button>
+      </div>
+      <p class="aide">
+        Éteint par défaut. Une page web ne commande pas le volume de
+        l'appareil : au casque et à plein volume, « doux » peut rester fort.
+        D'où l'essai — on règle avant de tendre l'appareil, jamais pendant.
+      </p>
+    </fieldset>
+
+    <!-- Masqué sur les appareils qui ne vibrent pas, plutôt qu'offert sans
+         effet : navigator.vibrate n'existe pas sur iPhone. -->
+    <fieldset class="groupe" id="groupe-vibration" hidden>
+      <legend>Vibration</legend>
+      <div class="segments" id="seg-vibration">
+        <label><input type="radio" name="vibration" value="non"><span>
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <rect x="8.6" y="3.4" width="6.8" height="17.2" rx="1.8" fill="currentColor"/>
+            <path d="M4.5 4.5l15 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>éteinte</span></label>
+        <label><input type="radio" name="vibration" value="oui"><span>
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <rect x="8.6" y="3.4" width="6.8" height="17.2" rx="1.8" fill="currentColor"/>
+            <path d="M5.6 9.4v5.2M2.6 8v8M18.4 9.4v5.2M21.4 8v8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+          </svg>allumée</span></label>
+      </div>
+      <p class="aide">Une impulsion courte quand une bulle crève, pas davantage.</p>
+    </fieldset>
+
+    <fieldset class="groupe">
+      <legend>Couleurs</legend>
+      <div class="segments" id="seg-couleurs">
+        <label><input type="radio" name="couleurs" value="douces"><span>
+          <i class="pastille p-douces" aria-hidden="true"></i>douces</span></label>
+        <label><input type="radio" name="couleurs" value="vives"><span>
+          <i class="pastille p-vives" aria-hidden="true"></i>vives</span></label>
+      </div>
+    </fieldset>
+
+    <!-- Pas un sélecteur de couleur : une famille à imposer. Une couleur peut
+         compter énormément pour quelqu'un, au point de décider si l'objet lui
+         est utilisable ou non ; mais la doser au curseur serait un travail, et
+         ce n'est pas ce qu'on demande ici.
+
+         Chaque choix porte sa couleur, pas seulement son nom : c'est le seul
+         réglage dont l'image dit tout, et il doit être utilisable par
+         quelqu'un qui ne lit pas. -->
+    <fieldset class="groupe">
+      <legend>Teinte</legend>
+      <div class="segments segments-teinte" id="seg-teinte">
+        <label><input type="radio" name="teinte" value="toutes"><span>
+          <i class="pastille t-toutes" aria-hidden="true"></i>toutes</span></label>
+        <label><input type="radio" name="teinte" value="bleu"><span>
+          <i class="pastille t-bleu" aria-hidden="true"></i>bleu</span></label>
+        <label><input type="radio" name="teinte" value="vert"><span>
+          <i class="pastille t-vert" aria-hidden="true"></i>vert</span></label>
+        <label><input type="radio" name="teinte" value="jaune"><span>
+          <i class="pastille t-jaune" aria-hidden="true"></i>jaune</span></label>
+        <label><input type="radio" name="teinte" value="orange"><span>
+          <i class="pastille t-orange" aria-hidden="true"></i>orange</span></label>
+        <label><input type="radio" name="teinte" value="rose"><span>
+          <i class="pastille t-rose" aria-hidden="true"></i>rose</span></label>
+        <label><input type="radio" name="teinte" value="violet"><span>
+          <i class="pastille t-violet" aria-hidden="true"></i>violet</span></label>
+        <label><input type="radio" name="teinte" value="gris"><span>
+          <i class="pastille t-gris" aria-hidden="true"></i>gris</span></label>
+      </div>
+
+      <!-- Les trois vignettes, redessinées à chaque changement : on voit la
+           couleur avant de refermer le panneau, et non après. Rempli par
+           app.js, comme le sélecteur, pour qu'un quatrième jouet s'y ajoute
+           tout seul. -->
+      <div class="apercu" id="apercu-teinte" aria-hidden="true"></div>
+      <p class="aide">
+        « Toutes » laisse à chaque jouet ses couleurs. Une famille choisie, et
+        les trois jouets n'emploient plus que des nuances de celle-là.
+      </p>
+    </fieldset>
+
+    <div class="panneau-pied">
+      <button type="button" class="btn pousse" id="btn-fermer-profil">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>Fermer
+      </button>
+    </div>
+
+    <p class="note">
+      Calm'On est un outil parmi d'autres, et non un remplacement des supports
+      sensoriels physiques.
+    </p>
+  </div>
+</dialog>
+
+<script src="js/memoire.js?v=1"></script>
+<script src="js/son.js?v=1"></script>
+<script src="js/profil.js?v=1"></script>
+<script src="js/sable.js?v=1"></script>
+<script src="js/bulles.js?v=1"></script>
+<script src="js/fluide.js?v=1"></script>
+<script src="js/app.js?v=1"></script>
+</body>
+</html>

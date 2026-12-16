@@ -1,0 +1,203 @@
+# Calm'On
+
+Trois jouets sensoriels qui aident à **redescendre** — sans publicité, sans
+score, et sans rien demander en retour.
+
+→ <https://julienverstraet.github.io/calmon/>
+
+Quatrième application de la suite **Com'Pass**, après
+[Pictool](https://julienverstraet.github.io/pictool/) (fabriquer et imprimer
+des supports visuels), [Com'On](https://julienverstraet.github.io/comon/)
+(parler avec des pictogrammes) et
+[Time'On](https://julienverstraet.github.io/timeon/) (montrer le temps qui
+reste).
+
+> Calm'On est **un outil parmi d'autres, et non un remplacement des supports
+> sensoriels physiques.** Pour beaucoup de gens, ce qui régule passe par la
+> pression profonde, le poids, la texture, le mouvement du corps : rien de
+> tout cela ne tient dans un écran.
+
+## Les trois jouets
+
+Trois jouets, et non trente liens. Les « jeux satisfaisants » en ligne vivent
+sur des catalogues avec publicité, achats intégrés et traceurs ; une vidéo
+intégrée apporte en plus sa colonne de recommandations. Devant quelqu'un de
+vulnérable, c'est exactement ce qu'on ne veut pas. Et un lien meurt, donc un
+répertoire se maintient — c'est un engagement tous les mois, pas une
+application qu'on pose.
+
+Ces trois-là ne sont pas trois jouets agréables : ce sont trois jouets qui
+**diffèrent sur le registre sensoriel**.
+
+| | Geste | Registre |
+|---|---|---|
+| **Le sable** | continu | on construit : la matière s'accumule, le tas reste |
+| **Les bulles** | discret | on agit, ça répond, et ça se compte |
+| **Le fluide** | continu | rien ne s'accumule : le mouvement pur, qui s'efface |
+
+**Le sable.** Le doigt verse, les grains tombent et s'empilent. Quand l'écran
+se remplit, la rangée du bas se met à laisser filer du sable : un jouet plein
+serait un jouet mort, et il n'y a ici ni bouton pour tout effacer, ni fin.
+
+**Les bulles.** Elles crèvent **au passage du doigt**, et pas seulement au
+contact initial — c'est tout le plaisir d'une plaque pop-it. Quand la plaque
+est vide, elle se remplit à nouveau après une pause, **en silence, sans
+félicitations**.
+
+**Le fluide.** Le doigt traîne de la couleur, elle tourbillonne et se repose.
+
+Dans les trois, sans exception :
+
+- **aucun score, aucun chronomètre, aucune série, aucune félicitation** — rien
+  qui transforme le fait de se calmer en performance ;
+- **aucun échec possible, aucune fin** : on ne peut pas perdre, et ça ne
+  s'arrête jamais tout seul ;
+- **aucune consigne.** Le jouet ne demande rien ; il répond.
+
+À l'ouverture, on arrive **directement dans le dernier jouet utilisé** : en
+moment de crise, personne ne navigue dans un menu. Le sélecteur reste au même
+endroit dans les trois jouets, loin de la zone de jeu.
+
+## Les réglages
+
+Cinq, communs aux trois jouets, et à régler **une fois** — pas pendant
+l'usage. Ils ne s'affichent jamais par-dessus un jouet en cours : tant que le
+panneau est ouvert, le jouet est en pause.
+
+- **Intensité** — lent, moyen, vif. C'est le réglage le plus important : le
+  même jouet à demi-vitesse est une autre expérience.
+- **Son** — **éteint par défaut**, puis doux ou moyen. Avec un bouton d'essai :
+  on règle le niveau avant de tendre l'appareil, jamais pendant.
+- **Vibration** — éteinte par défaut, et **proposée seulement là où elle
+  existe** : `navigator.vibrate` fonctionne sur Android, pas sur iPhone.
+- **Couleurs** — douces ou vives.
+- **Teinte** — toutes, ou une famille imposée : bleu, vert, jaune, orange,
+  rose, violet, gris. Ce n'est pas un sélecteur de couleur — doser une
+  couleur au curseur serait un travail, pas un réglage. C'est une famille à
+  imposer : une couleur peut compter énormément pour quelqu'un, au point de
+  décider si l'objet lui est utilisable ou non. « Toutes » laisse à chaque
+  jouet sa palette d'origine ; une famille choisie, et les trois jouets
+  n'emploient plus que cinq nuances de celle-là — le dessin ne change pas,
+  seule la teinte change. L'aperçu dans le panneau montre le résultat avant
+  de refermer.
+
+## Sécurité sensorielle
+
+C'est le point où une application comme celle-ci peut faire du mal.
+
+- **Aucun clignotement, nulle part.** Trois éclats par seconde est le seuil de
+  la crise d'épilepsie photosensible (WCAG 2.3.1 et 2.3.2). Aucune animation
+  ne se répète, et le réglage d'intensité ne peut pas y mener : ce n'est pas
+  au réglage de protéger, c'est au code.
+- **Le plafond sonore est dans le code, pas dans le réglage.** Un limiteur en
+  dernier nœud — le danger n'est pas un son, c'est la somme de plusieurs —,
+  un gain maximal fixé au quart de la pleine échelle, six voix au plus, une
+  attaque d'au moins dix millisecondes pour qu'aucune enveloppe ne claque, un
+  filtre passe-bas, et une légère variation de hauteur à chaque déclenchement.
+  Le réglage « moyen » est un cran **sous** ce plafond.
+- **Aucun son au chargement de la page**, et aucun son soudain en cours de
+  route. Le contexte audio n'est même pas créé tant que le son est éteint.
+- **`prefers-reduced-motion`** fait démarrer le profil sur « lent » au lieu de
+  désactiver les jouets : toute l'application est mouvement, la préférence ne
+  peut pas vouloir dire « enlève le mouvement ». Elle coupe en revanche les
+  transitions d'interface.
+
+**Et la limite qu'il faut dire honnêtement :** une page web ne commande pas le
+volume de l'appareil. Le plafond borne le **signal**, pas le niveau sonore à
+l'oreille — casque branché et téléphone à fond, « doux » peut rester fort.
+C'est une précaution réelle, **pas une garantie**. D'où le bouton d'essai, et
+d'où le son éteint par défaut.
+
+## Vie privée
+
+- **Rien à installer** : une page, ouverte dans un navigateur.
+- **Aucun compte**, aucun identifiant, aucune inscription.
+- **Aucune donnée ne sort de l'appareil** : pas de traceur, pas de mesure
+  d'audience, pas de serveur.
+- **Aucune publicité.**
+- **Aucune dépendance extérieure, du tout.** Pas d'API, pas de police
+  distante, pas de CDN, aucun fichier audio : tous les sons sont synthétisés
+  et toutes les images sont dessinées par les jouets eux-mêmes. C'est la
+  première application de la suite qui fonctionne vraiment hors ligne.
+
+Trois choses sont gardées dans le `localStorage` du navigateur, et nulle part
+ailleurs : les réglages, le dernier jouet utilisé, le thème. **Aucun
+historique d'usage, aucune humeur, aucune statistique** — ce n'est pas un
+outil clinique et il ne mesure rien. Effacer les données du site dans le
+navigateur les retire toutes.
+
+## Plein écran
+
+Faire disparaître le navigateur change beaucoup l'expérience. Le bouton est
+donc là — **sauf là où il ne marcherait pas** : sur iPhone, Safari n'autorise
+le plein écran que pour les vidéos, et le bouton est alors masqué plutôt
+qu'offert sans effet. Le chemin de remplacement y est **« ajouter à l'écran
+d'accueil »** : en mode autonome, la page s'ouvre sans aucun habillage de
+navigateur. Ce n'est pas une installation — rien ne passe par un magasin, et
+l'application marche à l'identique sans ce raccourci.
+
+À savoir pour les essais : sur iPhone, *tous* les navigateurs sont WebKit,
+Brave, Chrome et Firefox compris. Tester sur iPhone, quel que soit le
+navigateur, c'est tester Safari — changer de navigateur n'y débloquera ni la
+vibration, ni le plein écran.
+
+## Accessibilité
+
+- Les trois jouets sont jouables **au doigt, au stylet et à la souris**, à un
+  doigt comme à deux. Pas au clavier : le geste est l'objet même.
+- Le canvas porte un nom qui dit ce qu'il est ; il ne prétend pas être
+  navigable, parce qu'il n'y a rien à y lire.
+- Le sélecteur et les réglages sont du vrai HTML : boutons, focus visible,
+  noms explicites, cibles d'au moins 44 × 44 px.
+- **Chaque réglage porte une image autant qu'un mot** — une icône pour
+  l'intensité, le son et la vibration, une pastille de couleur pour la
+  teinte, et les vignettes des trois jouets en aperçu : le panneau peut se
+  lire sans savoir lire. Et le réglage retenu porte une coche, pas seulement
+  une bordure d'une autre couleur.
+- Jamais de sens porté par la couleur seule.
+
+## Les fichiers
+
+| | |
+|---|---|
+| `index.html` | l'en-tête, le sélecteur, le canvas et le panneau de réglages |
+| `css/app.css` | la feuille de style, thème sombre d'abord |
+| `js/memoire.js` | ce qui est gardé sur l'appareil, et rien ailleurs |
+| `js/son.js` | le son et la vibration, et les plafonds qui les bornent |
+| `js/profil.js` | les quatre réglages, partagés par les trois jouets |
+| `js/sable.js` | le sable qui tombe et s'empile |
+| `js/bulles.js` | la plaque de bulles |
+| `js/fluide.js` | la couleur qui tourbillonne |
+| `js/app.js` | le canvas, les doigts, la boucle, et ce qui relie les jouets |
+
+Aucune étape de construction, aucun cadriciel, aucune dépendance. Du
+JavaScript simple, un fichier par sujet.
+
+**Ajouter un quatrième jouet coûte un fichier.** `app.js` tient le canvas, les
+pointeurs, la boucle et le sélecteur ; un jouet se déclare dans le registre
+`Jouets` avec `creer()` et `vignette()`, et n'a rien d'autre à savoir. Le
+contrat exact est documenté en tête de `js/app.js`.
+
+Pour essayer en local dans les mêmes conditions qu'une mise en ligne :
+
+```
+powershell -ExecutionPolicy Bypass -File tools\serve.ps1
+```
+
+puis ouvrir <http://localhost:8103/>. L'application fonctionne aussi en
+ouvrant `index.html` directement — seul le manifeste, donc « ajouter à
+l'écran d'accueil », a besoin d'un vrai serveur.
+
+## Mise en ligne
+
+`git push` sur `main` : GitHub Pages publie tout seul.
+
+**À ne pas oublier** : GitHub Pages sert les fichiers avec
+`Cache-Control: max-age=600`. Sans numéro de version, une mise en ligne
+s'affiche cassée pendant dix minutes pour qui a déjà visité le site. Donc
+`?v=N` sur la feuille de style **et sur tous les scripts**, le même numéro
+partout, incrémenté d'un coup à chaque mise en ligne.
+
+## Licence
+
+Code sous licence MIT, au nom de Julien Verstraet — voir `LICENSE`.
