@@ -194,14 +194,22 @@ button { font: inherit; color: inherit; }
    du premier bouton se partagent l'espace et le lien flotte au milieu. */
 .lien-compass + .btn-entete { margin-left: 0; }
 
-/* Sur un téléphone, la place en haut est comptée : le sous-titre de la
-   marque et le mot « Com'Pass » cèdent la leur au sélecteur. */
+/* Sur un téléphone, la place en haut est comptée : le mot « Com'Pass » cède la
+   sienne au sélecteur, mais le sous-titre reste. Il dit à quoi sert la page, et
+   c'est en haut d'un écran de téléphone qu'on en a le plus besoin — Time'On et
+   Pictool affichent le leur à toutes les largeurs, celui-ci aussi. */
 @media (max-width: 560px) {
   .lien-compass span { display: none; }
   .lien-compass { padding: 6px 7px; }
 }
-@media (max-width: 420px) {
-  .marque-nom small { display: none; }
+/* Sous 400 px, la marque se resserre pour tenir sur une ligne. Si l'écran est
+   vraiment étroit, le sous-titre passe à la ligne : un en-tête un peu plus haut
+   vaut mieux qu'une phrase coupée en deux. */
+@media (max-width: 400px) {
+  .entete { gap: 6px; padding-left: 9px; padding-right: 9px; }
+  .marque { gap: 7px; }
+  .marque-nom { font-size: 15px; }
+  .marque-nom small { font-size: 10px; line-height: 1.25; }
 }
 
 /* ---------- Le sélecteur de jouets ----------
