@@ -202,4 +202,11 @@ partout, incrémenté d'un coup à chaque mise en ligne.
 
 ## Licence
 
-Code sous licence MIT, au nom de Julien Verstraet — voir `LICENSE`.
+Le code de ce dépôt est sous licence **MIT**, au nom de Julien Verstraet — voir
+[LICENSE](LICENSE). N'importe qui peut l'utiliser, l'héberger, le modifier et le
+redistribuer, sans rien demander ni rien devoir ; en contrepartie il est fourni
+sans garantie.
+
+Calm'On ne dépend de **rien d'extérieur** : aucun pictogramme, aucune
+bibliothèque tierce, aucune police téléchargée, aucun appel réseau une fois la
+page chargée. Tout le dépôt est couvert par cette seule licence.

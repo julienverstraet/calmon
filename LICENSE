@@ -19,12 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-Cette licence porte sur le code de Calm'On.
-
-Calm'On ne dépend de rien d'extérieur : aucun pictogramme, aucune
-bibliothèque tierce, aucune police téléchargée, aucun appel réseau une fois
-la page chargée. Tout le code de ce dépôt est couvert par la licence MIT
-ci-dessus.
