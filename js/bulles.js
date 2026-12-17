@@ -306,7 +306,7 @@
   Jouets.bulles = {
     cle: 'bulles',
     nom: 'Bulles',
-    description: 'Bulles : une plaque de bulles qui crèvent au passage du doigt.',
+    description: 'Bulles : une plaque de bulles à éclater au passage du doigt.',
     creer: creer,
     vignette: vignette
   };

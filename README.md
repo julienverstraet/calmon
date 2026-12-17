@@ -1,6 +1,6 @@
 # Calm'On
 
-**Trois jouets à toucher** : du sable qui tombe, des bulles qui crèvent, de la
+**Trois jouets à toucher** : du sable qui tombe, des bulles qu'on éclate, de la
 couleur qui tourbillonne. C'est agréable, c'est apaisant, et ça peut aussi
 n'être qu'amusant — sans publicité, sans score, et sans rien demander en
 retour.
@@ -41,7 +41,7 @@ Ces trois-là ne sont pas trois jouets agréables : ce sont trois jouets qui
 se remplit, la rangée du bas se met à laisser filer du sable : un jouet plein
 serait un jouet mort, et il n'y a ici ni bouton pour tout effacer, ni fin.
 
-**Les bulles.** Elles crèvent **au passage du doigt**, et pas seulement au
+**Les bulles.** Elles éclatent **au passage du doigt**, et pas seulement au
 contact initial — c'est tout le plaisir d'une plaque pop-it. Quand la plaque
 est vide, elle se remplit à nouveau après une pause, **en silence, sans
 félicitations**.
