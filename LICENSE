@@ -22,13 +22,9 @@ SOFTWARE.
 
 ---
 
-Cette licence porte sur le code de Pictool.
+Cette licence porte sur le code de Calm'On.
 
-Les pictogrammes affichés par l'application proviennent d'ARASAAC
-(https://arasaac.org) et restent soumis à leur propre licence, Creative
-Commons BY-NC-SA : usage non commercial, attribution obligatoire, partage
-dans les mêmes conditions. L'application ne contient aucun pictogramme ; elle
-les télécharge au moment de la recherche.
-
-La bibliothèque jsPDF embarquée (lib/jspdf.umd.min.js) est également sous
-licence MIT ; sa mention de copyright est conservée en tête du fichier.
+Calm'On ne dépend de rien d'extérieur : aucun pictogramme, aucune
+bibliothèque tierce, aucune police téléchargée, aucun appel réseau une fois
+la page chargée. Tout le code de ce dépôt est couvert par la licence MIT
+ci-dessus.
