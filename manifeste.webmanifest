@@ -2,7 +2,7 @@
   "name": "Calm'On",
   "short_name": "Calm'On",
   "lang": "fr",
-  "description": "Trois jouets sensoriels pour redescendre. Rien à installer, aucun compte, aucune donnée qui sort de l'appareil, aucune publicité.",
+  "description": "Trois jouets à toucher : du sable qui tombe, des bulles qui crèvent, de la couleur qui tourbillonne. Rien à installer, aucun compte, aucune donnée qui sort de l'appareil, aucune publicité.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

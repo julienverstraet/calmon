@@ -1,7 +1,9 @@
 # Calm'On
 
-Trois jouets sensoriels qui aident à **redescendre** — sans publicité, sans
-score, et sans rien demander en retour.
+**Trois jouets à toucher** : du sable qui tombe, des bulles qui crèvent, de la
+couleur qui tourbillonne. C'est agréable, c'est apaisant, et ça peut aussi
+n'être qu'amusant — sans publicité, sans score, et sans rien demander en
+retour.
 
 → <https://julienverstraet.github.io/calmon/>
 
