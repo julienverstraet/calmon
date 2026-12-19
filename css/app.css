@@ -116,9 +116,43 @@ body {
   overscroll-behavior: none;
   padding-left: var(--safe-gauche);
   padding-right: var(--safe-droite);
+
+  /* Et pas de zoom par double tape. Sur un iPhone, deux tapes
+     rapprochées grossissent l'écran autour du point touché — or ici on
+     tapote : les jouets se touchent vite et plusieurs fois de suite, et
+     un bouton de réglage se corrige souvent dans la foulée. L'écran
+     partait au zoom.
+
+     « manipulation » autorise le défilement et le PINCEMENT et ne
+     retire que les gestes en plus, dont le double-tape. C'est important :
+     le zoom à deux doigts reste disponible, et c'est celui sur lequel on
+     compte pour grossir. Ce n'est pas « user-scalable=no », qui
+     l'interdirait, et qui n'a rien à faire ici.
+
+     Sur le body plutôt que sur chaque bouton, parce que le geste doit
+     être neutralisé aussi entre les boutons : une tape qui rate la cible
+     de trois pixels tombe sur le fond, et elle compte quand même pour un
+     double-tape. #toile garde « none », plus strict encore : un jouet se
+     pilote au glissement. */
+  touch-action: manipulation;
 }
 
 button { font: inherit; color: inherit; }
+
+/* Redit sur les cibles elles-mêmes : touch-action ne s'hérite pas, c'est
+   l'élément touché et ses parents que le navigateur regarde. La règle du
+   body suffit en principe ; celle-ci met la valeur là où le doigt tombe.
+   Et la sélection est coupée sur les boutons — deux tapes rapides sur un
+   libellé, c'est aussi un mot surligné et une bulle « Copier » qui
+   s'invite par-dessus les réglages. */
+dialog.panneau { touch-action: manipulation; }
+
+button, a, input, select, label {
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
 
 /* Un seul anneau de focus pour toute l'application, bien visible : les
    réglages et le sélecteur doivent rester atteignables au clavier. */
@@ -287,9 +321,19 @@ button { font: inherit; color: inherit; }
 
 /* ---------- Le panneau des réglages ---------- */
 
+/* Un panneau tient dans la ZONE SÛRE, pas dans l'écran. Sur un iPhone,
+   « cent pour cent de la hauteur » comprend ce qu'il y a derrière
+   l'encoche et derrière la barre d'accueil : un panneau haut passait
+   dessous des deux côtés. On retire donc deux fois la plus grande des
+   marges système, en hauteur comme en largeur — le panneau est centré,
+   chaque bord garde la même réserve, et la plus grande des deux encoches
+   est couverte. Les deux premières déclarations restent pour les
+   navigateurs qui ne savent pas lire max() avec env(). */
 dialog.panneau {
   width: min(560px, calc(100vw - 20px));
   max-height: calc(100svh - 24px);
+  width: min(560px, calc(100vw - 20px - 2 * max(var(--safe-gauche), var(--safe-droite))));
+  max-height: calc(100svh - 24px - 2 * max(var(--safe-haut), var(--safe-bas)));
   padding: 0;
   border: 2px solid var(--ui-bord);
   border-radius: var(--rayon);
@@ -298,11 +342,26 @@ dialog.panneau {
 }
 dialog.panneau::backdrop { background: var(--voile); }
 
+/* Le corps défile DANS le panneau et ne se borne plus lui-même : il
+   portait sa propre hauteur maximale, calculée sur l'écran entier, soit
+   deux bornes pour une seule boîte. Une colonne flex et min-height: 0
+   suffisent. Le sélecteur porte [open] à dessein : sans lui,
+   « display: flex » battrait le « display: none » que le navigateur
+   applique aux dialogues fermés, et le panneau s'afficherait en
+   permanence dans la page. */
+dialog.panneau[open] { display: flex; flex-direction: column; }
+
 .panneau-corps {
-  padding: 16px 16px calc(var(--safe-bas) + 16px);
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 16px;
   overflow: auto;
-  max-height: calc(100svh - 28px);
 }
+
+/* Un fieldset ne rétrécit pas tout seul : le navigateur lui impose
+   min-inline-size: min-content, et il garde donc la largeur de sa ligne
+   la plus longue au lieu de celle qu'on lui donne. */
+.groupe { min-inline-size: 0; }
 .panneau h2 { margin: 0 0 4px; font-size: 20px; }
 .panneau .aide { margin: 8px 0 0; font-size: 13px; color: var(--ui-texte-faible); }
 

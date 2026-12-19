@@ -157,6 +157,17 @@ vibration, ni le plein écran.
   lire sans savoir lire. Et le réglage retenu porte une coche, pas seulement
   une bordure d'une autre couleur.
 - Jamais de sens porté par la couleur seule.
+- **Pas de zoom par double tape, et le pincement conservé.** Sur un iPhone,
+  deux tapes rapprochées grossissent l'écran autour du point touché — or ici
+  on tapote, et un réglage se corrige souvent dans la foulée.
+  `touch-action: manipulation` retire ce seul geste. Ce n'est pas
+  `user-scalable=no`, qui interdirait aussi le zoom à deux doigts : celui-là
+  reste, et c'est celui sur lequel on compte pour grossir. La même règle est
+  dans les cinq applications.
+- **Le panneau des réglages tient dans la zone sûre**, et non dans l'écran :
+  « cent pour cent de la hauteur » comprend ce qu'il y a derrière l'encoche et
+  derrière la barre d'accueil d'un iPhone, et le panneau passait dessous des
+  deux côtés.
 
 ## Les fichiers
 
