@@ -1,6 +1,6 @@
 # Calm'On
 
-**Trois jouets à toucher** : du sable qui tombe, des bulles qu'on éclate, de la
+**Cinq jouets à toucher** : du sable qui tombe, des bulles qu'on éclate, de la
 couleur qui tourbillonne. C'est agréable, c'est apaisant, et ça peut aussi
 n'être qu'amusant — sans publicité, sans score, et sans rien demander en
 retour.
@@ -19,23 +19,24 @@ reste).
 > pression profonde, le poids, la texture, le mouvement du corps : rien de
 > tout cela ne tient dans un écran.
 
-## Les trois jouets
+## Les cinq jeux
 
-Trois jouets, et non trente liens. Les « jeux satisfaisants » en ligne vivent
+Cinq jouets, et non trente liens. Les « jeux satisfaisants » en ligne vivent
 sur des catalogues avec publicité, achats intégrés et traceurs ; une vidéo
 intégrée apporte en plus sa colonne de recommandations. Devant quelqu'un de
 vulnérable, c'est exactement ce qu'on ne veut pas. Et un lien meurt, donc un
 répertoire se maintient — c'est un engagement tous les mois, pas une
 application qu'on pose.
 
-Ces trois-là ne sont pas trois jouets agréables : ce sont trois jouets qui
-**diffèrent sur le registre sensoriel**.
+Chaque jeu propose une expérience sensorielle différente.
 
 | | Geste | Registre |
 |---|---|---|
 | **Le sable** | continu | on construit : la matière s'accumule, le tas reste |
 | **Les bulles** | discret | on agit, ça répond, et ça se compte |
 | **Le fluide** | continu | rien ne s'accumule : le mouvement pur, qui s'efface |
+| **Ondes** | toucher ou glisser | des cercles se propagent sur un lac, la marée monte ou descend |
+| **Jardin** | toucher ou glisser | des fleurs s’ouvrent puis disparaissent |
 
 **Le sable.** Le doigt verse, les grains tombent et s'empilent. Quand l'écran
 se remplit, la rangée du bas se met à laisser filer du sable : un jouet plein
@@ -48,7 +49,7 @@ félicitations**.
 
 **Le fluide.** Le doigt traîne de la couleur, elle tourbillonne et se repose.
 
-Dans les trois, sans exception :
+Dans les cinq, sans exception :
 
 - **aucun score, aucun chronomètre, aucune série, aucune félicitation** — rien
   qui transforme le fait de se calmer en performance ;
@@ -58,11 +59,11 @@ Dans les trois, sans exception :
 
 À l'ouverture, on arrive **directement dans le dernier jouet utilisé** : en
 moment de crise, personne ne navigue dans un menu. Le sélecteur reste au même
-endroit dans les trois jouets, loin de la zone de jeu.
+endroit dans les cinq jeux, loin de la zone de jeu.
 
 ## Les réglages
 
-Cinq, communs aux trois jouets, et à régler **une fois** — pas pendant
+Cinq, communs aux cinq jeux, et à régler **une fois** — pas pendant
 l'usage. Ils ne s'affichent jamais par-dessus un jouet en cours : tant que le
 panneau est ouvert, le jouet est en pause.
 
@@ -70,15 +71,14 @@ panneau est ouvert, le jouet est en pause.
   même jouet à demi-vitesse est une autre expérience.
 - **Son** — **éteint par défaut**, puis doux ou moyen. Avec un bouton d'essai :
   on règle le niveau avant de tendre l'appareil, jamais pendant.
-- **Vibration** — éteinte par défaut, et **proposée seulement là où elle
-  existe** : `navigator.vibrate` fonctionne sur Android, pas sur iPhone.
+- **Vibration** — désactivée par défaut. Sur les appareils tactiles compatibles, le contact ou une bulle déclenche une impulsion, espacée de la précédente de 160 ms au minimum.
 - **Couleurs** — douces ou vives.
 - **Teinte** — toutes, ou une famille imposée : bleu, vert, jaune, orange,
   rose, violet, gris. Ce n'est pas un sélecteur de couleur — doser une
   couleur au curseur serait un travail, pas un réglage. C'est une famille à
   imposer : une couleur peut compter énormément pour quelqu'un, au point de
   décider si l'objet lui est utilisable ou non. « Toutes » laisse à chaque
-  jouet sa palette d'origine ; une famille choisie, et les trois jouets
+  jouet sa palette d'origine ; une famille choisie, et les cinq jeux
   n'emploient plus que cinq nuances de celle-là — le dessin ne change pas,
   seule la teinte change. L'aperçu dans le panneau montre le résultat avant
   de refermer.
@@ -138,14 +138,11 @@ d'accueil »** : en mode autonome, la page s'ouvre sans aucun habillage de
 navigateur. Ce n'est pas une installation — rien ne passe par un magasin, et
 l'application marche à l'identique sans ce raccourci.
 
-À savoir pour les essais : sur iPhone, *tous* les navigateurs sont WebKit,
-Brave, Chrome et Firefox compris. Tester sur iPhone, quel que soit le
-navigateur, c'est tester Safari — changer de navigateur n'y débloquera ni la
-vibration, ni le plein écran.
+Sur iPhone compatible, active « Retour tactile · Ondes » et touche directement l’interrupteur « Marée haute ». Le déclic dépend du système et reste à vérifier sur appareil. Safari ne permet pas de commander le vibreur au passage du doigt sur le dessin.
 
 ## Accessibilité
 
-- Les trois jouets sont jouables **au doigt, au stylet et à la souris**, à un
+- Les cinq jeux sont jouables **au doigt, au stylet et à la souris**, à un
   doigt comme à deux. Pas au clavier : le geste est l'objet même.
 - Le canvas porte un nom qui dit ce qu'il est ; il ne prétend pas être
   navigable, parce qu'il n'y a rien à y lire.
@@ -153,7 +150,7 @@ vibration, ni le plein écran.
   noms explicites, cibles d'au moins 44 × 44 px.
 - **Chaque réglage porte une image autant qu'un mot** — une icône pour
   l'intensité, le son et la vibration, une pastille de couleur pour la
-  teinte, et les vignettes des trois jouets en aperçu : le panneau peut se
+  teinte, et les vignettes des cinq jeux en aperçu : le panneau peut se
   lire sans savoir lire. Et le réglage retenu porte une coche, pas seulement
   une bordure d'une autre couleur.
 - Jamais de sens porté par la couleur seule.
@@ -177,7 +174,8 @@ vibration, ni le plein écran.
 | `css/app.css` | la feuille de style, thème sombre d'abord |
 | `js/memoire.js` | ce qui est gardé sur l'appareil, et rien ailleurs |
 | `js/son.js` | le son et la vibration, et les plafonds qui les bornent |
-| `js/profil.js` | les quatre réglages, partagés par les trois jouets |
+| `js/profil.js` | les quatre réglages, partagés par les cinq jeux |
+| `js/nature.js` | Ondes et Jardin |
 | `js/sable.js` | le sable qui tombe et s'empile |
 | `js/bulles.js` | la plaque de bulles |
 | `js/fluide.js` | la couleur qui tourbillonne |
@@ -186,7 +184,7 @@ vibration, ni le plein écran.
 Aucune étape de construction, aucun cadriciel, aucune dépendance. Du
 JavaScript simple, un fichier par sujet.
 
-**Ajouter un quatrième jouet coûte un fichier.** `app.js` tient le canvas, les
+**Ajouter un jeu coûte un fichier.** `app.js` tient le canvas, les
 pointeurs, la boucle et le sélecteur ; un jouet se déclare dans le registre
 `Jouets` avec `creer()` et `vignette()`, et n'a rien d'autre à savoir. Le
 contrat exact est documenté en tête de `js/app.js`.

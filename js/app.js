@@ -1,10 +1,10 @@
-/* app.js — le canvas, les doigts, la boucle, et ce qui relie les trois jouets.
+/* app.js — le canvas, les doigts, la boucle, et ce qui relie les cinq jeux.
 
    Il n'y a pas d'écran de choix : à l'ouverture, on arrive directement dans le
    dernier jouet utilisé. En moment de crise, personne ne navigue dans un menu.
 
    Tout ce qui est commun est ici, et chaque jouet n'a donc à s'occuper que de
-   sa matière. C'est ce qui fait qu'un quatrième jouet ne coûtera qu'un
+   sa matière. C'est ce qui fait qu'un autre jeu ne coûtera qu'un
    fichier.
 
    ---- Le contrat des jouets ----
@@ -34,7 +34,7 @@
 
   /* L'ordre du sélecteur, et il ne change jamais : même geste à chaque fois.
      Le sable d'abord — c'est là qu'on arrive à la toute première visite. */
-  var ORDRE = ['sable', 'bulles', 'fluide'];
+  var ORDRE = ['sable', 'bulles', 'fluide', 'ondes', 'jardin'];
 
   var toile, ctx, scene;
   var instance = null, cleCourante = '';
@@ -103,6 +103,8 @@
     /* Le son ne démarre pas tout seul : c'est ce geste-ci qui l'autorise. Et
        s'il est éteint, on ne crée même pas de contexte audio. */
     if (Son.actif()) Son.reveiller();
+    if (instance.appui) instance.appui(pointeurs.get(e.pointerId));
+    if (cleCourante !== 'bulles') Son.vibrer(10);
     e.preventDefault();
   }
 
@@ -187,7 +189,10 @@
     if (cle === cleCourante && !forcer) return;
 
     if (instance) instance.arreter();
+    pointeurs.clear();
     cleCourante = cle;
+    $('maree').hidden = cle !== 'ondes';
+    $('niveau').checked = false;
 
     ajuster();
     ctx.clearRect(0, 0, toile.width, toile.height);
@@ -264,7 +269,7 @@
   }
 
   function dessinerVignettes() {
-    peindre(document.querySelectorAll('.jouet canvas'), 34);
+    peindre(document.querySelectorAll('.jouet canvas'), 44);
     peindre(document.querySelectorAll('#apercu-teinte canvas'), 46);
     couleursAffichees = Profil.signatureCouleurs();
   }
@@ -338,6 +343,15 @@
 
     profil = Profil.charger();
 
+    function tactile() {
+      $('niveau').toggleAttribute('switch', profil.vibration && Son.interrupteurIOS());
+    }
+    tactile();
+    $('niveau').addEventListener('change', function () {
+      if (!instance.maree) return;
+      instance.maree(this.checked);
+      Son.vibrer(12);
+    });
     construireSelecteur();
 
     /* À la toute première visite, on arrive dans le sable. */
@@ -391,7 +405,7 @@
     planifier();
 
     document.addEventListener('visibilitychange', function () {
-      pause(document.hidden);
+      pause(document.hidden || panneau.open);
     });
 
     $('btn-theme').addEventListener('click', function () {
@@ -431,6 +445,7 @@
     });
 
     Profil.brancher(function () {
+      tactile();
       /* L'aperçu dans le panneau doit répondre au clic qui change la teinte,
          et non à la fermeture : c'est lui qui dit à quoi on s'engage. */
       if (Profil.signatureCouleurs() !== couleursAffichees) dessinerVignettes();

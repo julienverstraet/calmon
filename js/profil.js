@@ -179,6 +179,11 @@
     cocher('vibration', profil.vibration ? 'oui' : 'non');
     /* Masqué là où la vibration n'existe pas, plutôt qu'offert sans effet. */
     $('groupe-vibration').hidden = !Son.vibrationPossible();
+    if (Son.interrupteurIOS()) {
+      $('groupe-vibration').querySelector('legend').textContent = 'Retour tactile · Ondes';
+      $('groupe-vibration').querySelector('.aide').textContent =
+        'Dans Ondes, touche directement l’interrupteur Marée haute. Un léger déclic est possible selon iOS et tes réglages. Le dessin au doigt ne peut pas faire vibrer l’iPhone.';
+    }
   }
 
   function surChangement(e) {
@@ -229,7 +234,7 @@
       Son.regler('eteint');
       Son.reglerVibration(false);
       remplir();
-      if (enregistrer()) $('etat-profil').textContent = 'Réglages calmes appliqués aux trois jouets.';
+      if (enregistrer()) $('etat-profil').textContent = 'Réglages calmes appliqués aux cinq jeux.';
       if (auChangement) auChangement(profil);
     });
 

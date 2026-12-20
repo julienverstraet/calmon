@@ -42,7 +42,7 @@
   var ctx = null, bus = null, filtre = null, bruit = null;
   var niveau = 'eteint';
   var voix = [];
-  var dernierPop = 0;
+  var dernierPop = -1;
 
   /* ---- Mise en route ----
      Le son ne démarre pas tout seul : un contexte créé sans geste de la
@@ -127,7 +127,7 @@
      Court et grave : soixante à quatre-vingts millisecondes, une chute de
      hauteur rapide, et une variation aléatoire d'un pop à l'autre — un son
      identique répété vingt fois devient mécanique, puis irritant. */
-  function pop() {
+  function pop(note) {
     if (!actif() || !reveiller()) return;
     var t = ctx.currentTime;
     if (t - dernierPop < ECART_POP) return;
@@ -135,16 +135,16 @@
     placeLibre();
 
     var variation = 0.94 + Math.random() * 0.12;   /* ± 6 % de hauteur */
-    var duree = 0.075;
+    var duree = note ? 0.46 : 0.075;
 
     var osc = ctx.createOscillator();
     osc.type = 'sine';
-    osc.frequency.setValueAtTime(190 * variation, t);
-    osc.frequency.exponentialRampToValueAtTime(68 * variation, t + duree);
+    osc.frequency.setValueAtTime(note || 190 * variation, t);
+    osc.frequency.exponentialRampToValueAtTime(note || 68 * variation, t + duree);
 
     var gain = ctx.createGain();
     gain.gain.setValueAtTime(0.0001, t);
-    gain.gain.linearRampToValueAtTime(0.5, t + ATTAQUE);
+    gain.gain.linearRampToValueAtTime(note ? 0.14 : 0.5, t + ATTAQUE);
     gain.gain.exponentialRampToValueAtTime(0.0001, t + duree + 0.03);
 
     osc.connect(gain);
@@ -227,21 +227,14 @@
     setTimeout(function () { n.arreter(); }, 2100);
   }
 
-  /* ---- La vibration ----
-     Deux conditions, et non une seule — le raisonnement est celui de
-     signal.js dans Time'On.
-
-     D'abord l'API : navigator.vibrate existe sur Android, pas sur iPhone.
-     Mais elle existe aussi sur un ordinateur de bureau, qui n'a pourtant
-     aucun vibreur : le navigateur l'expose et accepte l'appel sans que rien
-     ne se passe. S'en tenir à l'API laisserait donc sur PC un réglage sans
-     effet, c'est-à-dire exactement ce qu'on cherchait à éviter.
-
-     D'où la seconde : l'appareil doit être piloté au doigt. C'est une
-     déduction, pas une certitude — le web ne sait pas dire s'il y a un
-     vibreur — et dans le doute elle masque l'option plutôt que d'en proposer
-     une qui ne ferait rien. */
+  // Un interrupteur directement manipulé peut donner un cran système sur iPhone.
+  // Sa présence ne permet pas de confirmer le retour physique.
+  function interrupteurIOS() {
+    return /iPhone/.test(navigator.userAgent) && 'switch' in document.createElement('input')
+      && typeof navigator.vibrate !== 'function';
+  }
   function vibrationPossible() {
+    if (interrupteurIOS()) return true;
     if (typeof navigator === 'undefined') return false;
     if (typeof navigator.vibrate !== 'function') return false;
     if (!(navigator.maxTouchPoints > 0)) return false;
@@ -250,7 +243,7 @@
 
   var vibreOn = false;
   var derniereVibration = 0;
-  var ECART_VIBRATION = 70;   /* millisecondes : traverser vingt bulles d'un
+  var ECART_VIBRATION = 160;   /* millisecondes : traverser vingt bulles d'un
                                  glissement ne doit pas produire un
                                  bourdonnement continu */
 
@@ -259,7 +252,7 @@
   }
 
   function vibrer(ms) {
-    if (!vibreOn) return;
+    if (!vibreOn || typeof navigator.vibrate !== 'function') return;
     var t = Date.now();
     if (t - derniereVibration < ECART_VIBRATION) return;
     derniereVibration = t;
@@ -272,11 +265,13 @@
     suspendre: suspendre,
     regler: regler,
     actif: actif,
-    pop: pop,
+    pop: function () { pop(); },
+    note: function (hz) { pop(hz); },
     nappe: nappe,
     essai: essai,
     vibrer: vibrer,
     reglerVibration: reglerVibration,
+    interrupteurIOS: interrupteurIOS,
     vibrationPossible: vibrationPossible
   };
 })(window);
