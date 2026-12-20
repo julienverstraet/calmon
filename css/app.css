@@ -351,7 +351,7 @@ dialog.panneau::backdrop { background: var(--voile); }
    « display: flex » battrait le « display: none » que le navigateur
    applique aux dialogues fermés, et le panneau s'afficherait en
    permanence dans la page. */
-dialog.panneau[open] { display: flex; flex-direction: column; }
+dialog.panneau[open] { overflow:hidden; display: flex; flex-direction: column; }
 
 .panneau-corps {
   flex: 1 1 auto;
@@ -507,16 +507,7 @@ dialog.panneau[open] { display: flex; flex-direction: column; }
 .btn:hover { border-color: var(--ui-bouton-bord-fort); }
 .btn:active { transform: scale(0.97); }
 
-.panneau-pied {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  align-items: center;
-  margin-top: 6px;
-  padding-top: 14px;
-  border-top: 1px solid var(--ui-bord);
-}
-.panneau-pied .pousse { margin-left: auto; }
+
 
 .note {
   margin: 12px 0 0;
@@ -536,7 +527,7 @@ dialog.panneau[open] { display: flex; flex-direction: column; }
 }
 
 .btn-entete { min-width:44px; min-height:44px; }
-#profil-calme { min-height:44px; margin-block:8px; }
+
 
 /* Le sélecteur reste à portée de pouce, hors de la surface de dessin. */
 .entete {padding-inline:clamp(10px,3vw,40px);background:var(--fond)}
@@ -581,4 +572,39 @@ dialog.panneau[open] { display: flex; flex-direction: column; }
 }
 @media(max-height:490px) and (max-width:490px) {
   .jouet {flex-direction:column;gap:0;font-size:11px}
+}
+
+/* Limiter l'opacité de la scène entière, même si plusieurs formes se recouvrent.
+   Les commandes gardent leur contraste et leurs cibles tactiles. */
+[data-confort] #toile {opacity:.62}
+[data-confort] .scene {background:#354554}
+@media (prefers-color-scheme:light) {
+  :root[data-confort]:not([data-theme]) .scene {background:#dce4e8}
+}
+[data-confort][data-theme="clair"] .scene {background:#dce4e8}
+.ligne-titre,.confort label {display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ligne-titre {position:sticky;top:-16px;z-index:3;background:var(--plateau);padding:10px 0;margin:-10px 0 10px}
+.ligne-titre h2 {margin:0}
+.btn {color:var(--ui-texte)}
+button:disabled {opacity:.55;cursor:default}
+.confort {background:var(--fond);padding:8px 14px 14px;border:2px solid var(--ui-bord);border-radius:16px;margin-bottom:16px}
+[data-confort] .confort {border-color:var(--ui-choisi)}
+.confort label {min-height:44px;font-weight:700;cursor:pointer}
+#confort {appearance:none;margin:0;flex:none;width:50px;height:30px;border-radius:20px;background:#627182;cursor:pointer}
+#confort::after {display:block;content:"";width:22px;height:22px;margin:4px;border-radius:50%;background:white}
+#confort:checked {background:#28786e}
+#confort:checked::after {transform:translateX(20px)}
+.panneau .aide {color:var(--ui-texte-doux);line-height:1.45}
+.confort .aide {margin-top:0}
+#etat-profil:empty {display:none}
+#verrouiller {width:100%}
+#deverrouiller {margin-top:18px}
+#protection h3 {margin:4px 0}
+.panneau-corps {scroll-padding-top:72px;overscroll-behavior:contain}
+[data-confort] .scene {transition:background-color .65s ease}
+@media (max-width:400px) {
+  #seg-son, #seg-intensite {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+  #seg-son label, #seg-intensite label {min-width:0}
+  #seg-son span, #seg-intensite span {position:relative;flex-direction:column;gap:3px;padding:7px 0;font-size:13px}
+  #seg-son input:checked + span::before, #seg-intensite input:checked + span::before {position:absolute;top:3px;left:4px}
 }

@@ -49,7 +49,7 @@
   var boite = { left: 0, top: 0, width: 1, height: 1 };
   var echelle = 1;
   var animation = 0, dernierTemps = 0;
-  var enPause = false;
+  var enPause = false, fondu = null;
 
   /* ============ Le canvas ============ */
 
@@ -103,8 +103,8 @@
     /* Le son ne démarre pas tout seul : c'est ce geste-ci qui l'autorise. Et
        s'il est éteint, on ne crée même pas de contexte audio. */
     if (Son.actif()) Son.reveiller();
-    if (instance.appui) instance.appui(pointeurs.get(e.pointerId));
-    if (cleCourante !== 'bulles') Son.vibrer(10);
+    var accepte = !instance.appui || instance.appui(pointeurs.get(e.pointerId)) !== false;
+    if (accepte && cleCourante !== 'bulles') Son.vibrer(10);
     e.preventDefault();
   }
 
@@ -188,6 +188,15 @@
     if (!Jouets[cle]) cle = ORDRE[0];
     if (cle === cleCourante && !forcer) return;
 
+    // À chaque changement, une nouvelle scène entre progressivement.
+    // Les sollicitations répétées ne peuvent pas cumuler plusieurs fondus.
+    if (instance && toile.animate) {
+      if (fondu) fondu.cancel();
+      if (profil.confort) {
+        fondu = toile.animate([{opacity:0}, {opacity:getComputedStyle(toile).opacity}],
+          {duration:600, easing:'ease-in-out'});
+      }
+    }
     if (instance) instance.arreter();
     pointeurs.clear();
     cleCourante = cle;
@@ -408,7 +417,10 @@
       pause(document.hidden || panneau.open);
     });
 
+    var prochainTheme = 0;
     $('btn-theme').addEventListener('click', function () {
+      if (profil.verrouille || performance.now() < prochainTheme) return;
+      prochainTheme = performance.now() + 1200;
       appliquerTheme(themeActuel() === 'clair' ? 'sombre' : 'clair');
     });
 

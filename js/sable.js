@@ -131,21 +131,30 @@
        On sème le long du segment parcouru depuis l'image précédente, et pas
        seulement sous le doigt : sans cela, un geste rapide laisse des paquets
        espacés au lieu d'un filet continu. */
+    let credit = 0, depart = 0;
     function verser(pointeurs, dt, lCanvas, hCanvas) {
       var debit = 900 * profil.vitesse;
       var nb = Math.min(160, Math.round(debit * dt));
+      if (profil.confort) {
+        // Débit total indépendant du nombre de doigts et du taux de rafraîchissement.
+        credit += 220 * dt;
+        nb = Math.floor(credit);
+        credit -= nb;
+      }
       if (nb <= 0) return;
 
-      var base = Math.floor(temps * 0.18) % couleurs.length;
+      var base = Math.floor(temps * (profil.confort ? 0.09 : 0.18)) % couleurs.length;
 
       for (var p = 0; p < pointeurs.length; p++) {
-        var pt = pointeurs[p];
+        var pt = pointeurs[(depart + p) % pointeurs.length];
+        var grains = profil.confort ? Math.ceil((nb - p) / pointeurs.length) : nb;
+        if (profil.confort && p === pointeurs.length - 1) depart = (depart + nb) % pointeurs.length;
         var gx = pt.x / Math.max(1, lCanvas) * c;
         var gy = pt.y / Math.max(1, hCanvas) * r;
         var gpx = pt.px / Math.max(1, lCanvas) * c;
         var gpy = pt.py / Math.max(1, hCanvas) * r;
 
-        for (var i = 0; i < nb; i++) {
+        for (var i = 0; i < grains; i++) {
           var t = Math.random();
           var cx = gpx + (gx - gpx) * t;
           var cy = gpy + (gy - gpy) * t;
@@ -271,7 +280,7 @@
       ctxToile.putImageData(image, 0, 0);
 
       ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
-      ctx.imageSmoothingEnabled = false;
+      ctx.imageSmoothingEnabled = profil.confort;
       ctx.drawImage(toile, 0, 0, ctx.canvas.width, ctx.canvas.height);
     }
 

@@ -16,11 +16,11 @@
      sur iPhone, où requestFullscreen n'existe pas. Ce n'est pas une
      installation : rien ne passe par un magasin, et l'application marche à
      l'identique sans ce raccourci. -->
-<link rel="manifest" href="manifeste.webmanifest?v=8">
+<link rel="manifest" href="manifeste.webmanifest?v=9">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Calm'On">
-<link rel="apple-touch-icon" href="icone-180.png?v=8">
+<link rel="apple-touch-icon" href="icone-180.png?v=9">
 
 <!-- Le numéro de version force le navigateur à recharger le fichier quand il
      change, au lieu de garder celui qu'il a en cache. GitHub Pages sert les
@@ -29,7 +29,7 @@
      Même numéro sur la feuille de style et sur tous les scripts, en bas de
      page : à incrémenter partout d'un coup à chaque mise en ligne, comme
      dans Pictool, Com'On et Time'On. -->
-<link rel="stylesheet" href="css/app.css?v=8">
+<link rel="stylesheet" href="css/app.css?v=9">
 </head>
 <body>
 
@@ -145,16 +145,29 @@
      téléchargées. ===== -->
 <dialog class="panneau" id="panneau-profil" aria-label="Réglages">
   <div class="panneau-corps">
-    <h2>Réglages</h2>
-    <button class="btn" type="button" id="profil-calme">Revenir au calme</button>
-    <p class="aide">Mouvement lent, couleurs douces, son et vibration coupés. La teinte choisie reste la même.</p>
+    <div class="ligne-titre">
+      <h2>Réglages</h2>
+      <button id="btn-fermer-profil" type="button" class="btn">Fermer</button>
+    </div>
     <p id="etat-profil" role="status"></p>
-    <p class="aide">
-      Les mêmes pour les cinq jeux. À régler une fois, tranquillement,
-      avant de s'en servir.
-    </p>
-
-    <fieldset class="groupe">
+    <section id="protection" hidden>
+      <h3>Réglages verrouillés</h3>
+      <p class="aide" id="resume"></p>
+      <button type="button" class="btn" id="deverrouiller">Déverrouiller</button>
+      <div id="confirmation" hidden>
+        <p>Autoriser les modifications ?</p>
+        <button type="button" class="btn" id="annuler">Annuler</button>
+        <button type="button" class="btn" id="confirmer">Confirmer</button>
+      </div>
+    </section>
+    <div id="options">
+    <div class="confort">
+      <label for="confort">Confort visuel
+        <input id="confort" type="checkbox" role="switch" aria-describedby="aide-confort">
+      </label>
+      <p class="aide" id="aide-confort">Mouvements lents, couleurs douces et contraste réduit dans les cinq jeux.</p>
+    </div>
+    <fieldset class="groupe" id="vitesse">
       <legend>Intensité</legend>
       <div class="segments" id="seg-intensite">
         <label><input type="radio" name="intensite" value="lent"><span>
@@ -170,7 +183,6 @@
             <path d="M3 7l4 5-4 5M11 7l4 5-4 5M19 7l4 5-4 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>vif</span></label>
       </div>
-      <p class="aide">Le même jouet à demi-vitesse est une autre expérience.</p>
     </fieldset>
 
     <fieldset class="groupe">
@@ -200,9 +212,7 @@
         </button>
       </div>
       <p class="aide">
-        Éteint par défaut. Une page web ne commande pas le volume de
-        l'appareil : au casque et à plein volume, « doux » peut rester fort.
-        D'où l'essai — on règle avant de tendre l'appareil, jamais pendant.
+        Vérifie le volume de l’appareil avant l’essai, surtout au casque.
       </p>
     </fieldset>
 
@@ -225,7 +235,7 @@
       <p class="aide">Une impulsion au premier contact ou quand une bulle éclate.</p>
     </fieldset>
 
-    <fieldset class="groupe">
+    <fieldset class="groupe" id="saturation">
       <legend>Couleurs</legend>
       <div class="segments" id="seg-couleurs">
         <label><input type="radio" name="couleurs" value="douces"><span>
@@ -270,33 +280,24 @@
            tout seul. -->
       <div class="apercu" id="apercu-teinte" aria-hidden="true"></div>
       <p class="aide">
-        « Toutes » laisse à chaque jouet ses couleurs. Une famille choisie, et
-        les cinq jeux n'emploient plus que des nuances de celle-là.
+        La teinte choisie s’applique aux cinq jeux.
       </p>
     </fieldset>
 
-    <div class="panneau-pied">
-      <button type="button" class="btn pousse" id="btn-fermer-profil">
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
-        </svg>Fermer
-      </button>
+    <button class="btn" type="button" id="verrouiller">Verrouiller les réglages</button>
+    <p class="aide">Le verrouillage empêche les changements accidentels de réglages et de thème. Les cinq jeux restent accessibles.</p>
+    <p class="note">Le confort visuel ne garantit pas l’absence de risque en cas de photosensibilité.</p>
     </div>
-
-    <p class="note">
-      Calm'On est un outil parmi d'autres, et non un remplacement des supports
-      sensoriels physiques.
-    </p>
   </div>
 </dialog>
 
-<script src="js/memoire.js?v=8"></script>
-<script src="js/son.js?v=8"></script>
-<script src="js/profil.js?v=8"></script>
-<script src="js/sable.js?v=8"></script>
-<script src="js/bulles.js?v=8"></script>
-<script src="js/fluide.js?v=8"></script>
-<script src="js/nature.js?v=8"></script>
-<script src="js/app.js?v=8"></script>
+<script src="js/memoire.js?v=9"></script>
+<script src="js/son.js?v=9"></script>
+<script src="js/profil.js?v=9"></script>
+<script src="js/sable.js?v=9"></script>
+<script src="js/bulles.js?v=9"></script>
+<script src="js/fluide.js?v=9"></script>
+<script src="js/nature.js?v=9"></script>
+<script src="js/app.js?v=9"></script>
 </body>
 </html>

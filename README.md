@@ -63,9 +63,11 @@ endroit dans les cinq jeux, loin de la zone de jeu.
 
 ## Les réglages
 
-Cinq, communs aux cinq jeux, et à régler **une fois** — pas pendant
-l'usage. Ils ne s'affichent jamais par-dessus un jouet en cours : tant que le
-panneau est ouvert, le jouet est en pause.
+Un seul panneau commande les cinq jeux. Ouvrir les réglages met le jeu en pause.
+
+**Confort visuel** est actif par défaut, y compris au premier lancement après la mise à jour. La vitesse lente et les couleurs douces remplacent temporairement les deux commandes manuelles. Désactiver le mode rétablit les préférences précédentes. La teinte, le son et le retour tactile restent indépendants. Vérifier ces deux derniers réglages avant de confier l’appareil.
+
+**Verrouiller les réglages** bloque les modifications du profil et du thème. Pour y accéder de nouveau, choisir « Déverrouiller », puis « Confirmer ». Cette protection contre les gestes involontaires est mémorisée si le navigateur autorise le stockage local. Les jeux restent accessibles.
 
 - **Intensité** — lent, moyen, vif. C'est le réglage le plus important : le
   même jouet à demi-vitesse est une autre expérience.
@@ -85,12 +87,11 @@ panneau est ouvert, le jouet est en pause.
 
 ## Sécurité sensorielle
 
-C'est le point où une application comme celle-ci peut faire du mal.
+Ces choix réduisent les sollicitations visuelles. Ils ne constituent ni un test clinique ni une garantie contre les crises photosensibles. Aucune mesure de conformité des flashs n’a été réalisée.
 
-- **Aucun clignotement, nulle part.** Trois éclats par seconde est le seuil de
-  la crise d'épilepsie photosensible (WCAG 2.3.1 et 2.3.2). Aucune animation
-  ne se répète, et le réglage d'intensité ne peut pas y mener : ce n'est pas
-  au réglage de protéger, c'est au code.
+- Dans les deux modes, Ondes et Jardin partagent un délai minimal de 500 ms entre créations, y compris à plusieurs doigts et avec la marée. Les formes entrent et sortent en fondu. Le lac accueille cinq ondes de deux anneaux au maximum. Le jardin compte une fleur fixe et sept fleurs temporaires au maximum.
+- En mode confort, le dessin est limité à 62 % d’opacité sur un fond adouci. Ce réglage ne pilote pas la luminosité de l’écran. Le lac a un reflet diffus et le mouvement des formes est réduit.
+- Les bulles sont plus grandes, sans anneau d’éclatement, avec un intervalle minimal de 500 ms entre deux éclatements en mode confort. Le sable et le fluide partagent le débit de matière entre les doigts, avec une limite de 96 taches pour le fluide.
 - **Le plafond sonore est dans le code, pas dans le réglage.** Un limiteur en
   dernier nœud — le danger n'est pas un son, c'est la somme de plusieurs —,
   un gain maximal fixé au quart de la pleine échelle, six voix au plus, une
@@ -174,7 +175,7 @@ Sur iPhone compatible, active « Retour tactile · Ondes » et touche directemen
 | `css/app.css` | la feuille de style, thème sombre d'abord |
 | `js/memoire.js` | ce qui est gardé sur l'appareil, et rien ailleurs |
 | `js/son.js` | le son et la vibration, et les plafonds qui les bornent |
-| `js/profil.js` | les quatre réglages, partagés par les cinq jeux |
+| `js/profil.js` | le profil commun et son verrouillage |
 | `js/nature.js` | Ondes et Jardin |
 | `js/sable.js` | le sable qui tombe et s'empile |
 | `js/bulles.js` | la plaque de bulles |

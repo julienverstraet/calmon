@@ -34,10 +34,10 @@
       disque(c,0,0,r*.21);
     } else {
       c.lineWidth=Math.max(1.6,r*.035);
-      for (let k=1;k<=3;k++) {
+      for (let k=1;k<=2;k++) {
         c.globalAlpha=a*(1.15-k*.19);
         c.beginPath();
-        c.ellipse(0,0,r*k/3,r*k*.22,0,0,tour);
+        c.ellipse(0,0,r*k/2,r*k*.33,0,0,tour);
         c.stroke();
       }
       c.globalAlpha=a*.85;
@@ -46,7 +46,7 @@
     c.restore();
   }
 
-  function paysage(c,w,h,p,niveau) {
+  function paysage(c,w,h,p,niveau,confort) {
     const s=Math.min(w,h), y=h*(.47-.19*niveau);
     c.save();
     const ciel=c.createLinearGradient(0,0,0,y);
@@ -73,7 +73,11 @@
     eau.addColorStop(0,p[0]); eau.addColorStop(1,p[1]);
     c.fillStyle=eau; c.globalAlpha=.25; c.fillRect(0,y,w,h-y);
     c.lineCap='round';
-    for(let i=0;i<44;i++) {
+    if (confort) {
+      // Un reflet diffus à la place des lignes répétées.
+      c.globalAlpha=.16; c.fillStyle=p[3];
+      c.beginPath(); c.ellipse(w*.65,y+h*.06,s*.055,h*.06,0,0,tour); c.fill();
+    } else for(let i=0;i<44;i++) {
       const t=i/44, x=w*.65+Math.sin(i*73)*s*(.02+.1*t);
       c.globalAlpha=.62*(1-t); c.strokeStyle=p[3]; c.lineWidth=s*.004;
       c.beginPath(); c.moveTo(x-s*.04,y+t*h*.36);
@@ -82,17 +86,21 @@
     c.restore();
   }
 
+  // Tous les doigts, la marée et les deux jeux partagent la même horloge.
+  // Une place occupée reste réservée jusqu'à la fin du fondu.
+  let prochain = 0;
   function creer(w,h,profil,fleur) {
     const p=palette(profil), formes=[];
-    let numero=0, niveau=0, cible=0, sale=true, delai=0;
+    const limite = fleur ? 7 : 5; // La fleur centrale fixe compte dans les huit.
+    let numero=0, niveau=0, cible=0, sale=true;
     function poser(x,y) {
-      if(formes.length>=24) formes.shift();
+      const maintenant=performance.now();
+      if (maintenant < prochain || formes.length >= limite) return false;
+      prochain=maintenant+500;
       formes.push({x:x/w,y:y/h,i:numero++,age:0});
       sale=true;
-      if(delai<=0) {
-        Son.note([220,247,294,330,370][Math.min(4,Math.max(0,Math.floor(x/w*5)))]);
-        delai=.24;
-      }
+      Son.note([220,247,294,330,370][Math.min(4,Math.max(0,Math.floor(x/w*5)))]);
+      return true;
     }
 
     return {
@@ -101,11 +109,11 @@
         poser(w*.65,h*(haute ? .38 : .57));
       },
       appui(pt) {
-        poser(pt.x,pt.y);
-        pt.ax=pt.x; pt.ay=pt.y;
+        const accepte = poser(pt.x,pt.y);
+        if (accepte || pt.ax === undefined) { pt.ax=pt.x; pt.ay=pt.y; }
+        return accepte;
       },
       pas(dt,pts) {
-        delai-=dt;
         const d=dt*profil.vitesse;
         if(niveau!==cible) {
           niveau+=Math.sign(cible-niveau)*Math.min(Math.abs(cible-niveau),d*.58);
@@ -115,24 +123,23 @@
           if(Math.hypot(pt.x-pt.ax,pt.y-pt.ay)>Math.min(w,h)*.15) this.appui(pt);
         }
         if(formes.length) sale=true;
-        for(const f of formes) f.age+=d/(fleur ? 5.2 : 2.8);
+        // La durée reste compatible avec la limite même en mouvement lent.
+        const duree = (fleur ? 3.5 : 2.5) / Math.max(1, profil.vitesse);
+        for(const f of formes) f.age+=dt/duree;
         while(formes.length && formes[0].age>=1) formes.shift();
       },
       dessiner(c) {
         if(!sale) return;
         sale=false;
         c.clearRect(0,0,w,h);
-        if(!fleur) paysage(c,w,h,p,niveau);
-        else {
-          const s=Math.min(w,h);
-          motif(c,true,w*.5,h*.5,s*.16,p,0,.46);
-          motif(c,true,w*.5-s*.19,h*.5-s*.17,s*.095,p,2,.48);
-          motif(c,true,w*.5+s*.18,h*.5+s*.15,s*.076,p,3,.51);
-        }
+        if(!fleur) paysage(c,w,h,p,niveau,profil.confort);
+        else motif(c,true,w*.5,h*.5,Math.min(w,h)*.13,p,0,.40);
         for(const f of formes) {
           const t=f.age;
-          const r=Math.min(w,h)*(fleur ? .035+.098*(1-Math.pow(1-t,8)) : .033+.39*t*(2-t));
-          motif(c,fleur,f.x*w,f.y*h,r,p,f.i,Math.min(1,(1-t)*(fleur?3:1.55)));
+          const ampleur=profil.confort ? .68 : 1;
+          const r=Math.min(w,h)*(.035+ampleur*(fleur ? .098*(1-Math.pow(1-t,4)) : .32*t*(2-t)));
+          const k=Math.min(1,t*5,(1-t)*2.5);
+          motif(c,fleur,f.x*w,f.y*h,r,p,f.i,k*k*(3-2*k));
         }
       },
       redimensionner(l,k) {w=l;h=k;sale=true;},

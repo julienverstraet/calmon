@@ -43,6 +43,7 @@
   var DUREE_RETOUR = 0.55;  /* secondes : la bulle revient en fondu, jamais d'un coup */
   var PAUSE = 2.6;          /* secondes avant que la plaque se remplisse */
 
+  let prochaineBulle = 0;
   function creer(l, h, profil) {
     var cols = 0, lignes = 0, dx = 0, dy = 0, rayon = 0;
     var bulles = [];
@@ -64,9 +65,10 @@
         /* La lumière vient d'en haut à gauche, comme sur une vraie plaque :
            c'est ce qui fait lire un dôme plutôt qu'un disque. */
         var deg = c2.createRadialGradient(cx - r * 0.34, cy - r * 0.38, r * 0.1, cx, cy, r);
-        deg.addColorStop(0, 'rgba(' + Math.min(255, rgb[0] + 58) + ',' +
-                                      Math.min(255, rgb[1] + 58) + ',' +
-                                      Math.min(255, rgb[2] + 58) + ',1)');
+        const reflet = profil.confort ? 16 : 58;
+        deg.addColorStop(0, 'rgba(' + Math.min(255, rgb[0] + reflet) + ',' +
+                                      Math.min(255, rgb[1] + reflet) + ',' +
+                                      Math.min(255, rgb[2] + reflet) + ',1)');
         deg.addColorStop(0.62, 'rgb(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ')');
         deg.addColorStop(1, 'rgb(' + Math.round(rgb[0] * 0.72) + ',' +
                                      Math.round(rgb[1] * 0.72) + ',' +
@@ -82,7 +84,7 @@
     function redimensionner(nl, nh) {
       /* La taille des bulles suit le petit côté de l'écran, pas sa définition
          en pixels : la plaque a le même aspect partout. */
-      var vise = Math.min(nl, nh) / 6.2;
+      var vise = Math.min(nl, nh) / (profil.confort ? 4 : 6.2);
       var nc = Math.max(3, Math.round(nl / vise));
       var nr = Math.max(3, Math.round(nh / vise));
 
@@ -134,6 +136,11 @@
     }
 
     function crever(b) {
+      if (profil.confort) {
+        const maintenant = performance.now();
+        if (maintenant < prochaineBulle) return;
+        prochaineBulle = maintenant + 500;
+      }
       b.etat = 1;
       b.t = 0;
       Son.pop();
@@ -201,7 +208,7 @@
               r.t = 0;
               /* Un retard par bulle : la plaque se repeuple comme une marée,
                  pas comme un interrupteur. */
-              r.retard = Math.random() * 1.1;
+              r.retard = profil.confort ? j * .12 : Math.random() * 1.1;
             }
           }
         }
@@ -239,11 +246,13 @@
           echelle = 1 - 0.45 * k;
           alpha = 1 - k;
 
-          ctx.strokeStyle = 'rgba(205, 219, 234, ' + (0.34 * (1 - k)).toFixed(3) + ')';
-          ctx.lineWidth = Math.max(1, rayon * 0.1);
-          ctx.beginPath();
-          ctx.arc(b.cx, b.cy, rayon * (0.9 + 0.55 * k), 0, Math.PI * 2);
-          ctx.stroke();
+          if (!profil.confort) {
+            ctx.strokeStyle = 'rgba(205, 219, 234, ' + (0.34 * (1 - k)).toFixed(3) + ')';
+            ctx.lineWidth = Math.max(1, rayon * 0.1);
+            ctx.beginPath();
+            ctx.arc(b.cx, b.cy, rayon * (0.9 + 0.55 * k), 0, Math.PI * 2);
+            ctx.stroke();
+          }
         } else if (b.retour) {
           var k2 = (b.t - b.retard) / DUREE_RETOUR;
           if (k2 <= 0) continue;
@@ -261,12 +270,17 @@
       }
     }
 
+    function appui(pt) {
+      if (profil.confort) parcourir([pt]);
+    }
+
     function arreter() { /* rien à libérer : ce jouet n'ouvre pas de nappe */ }
 
     redimensionner(l, h);
 
     return {
       redimensionner: redimensionner,
+      appui: appui,
       pas: pas,
       dessiner: dessiner,
       arreter: arreter

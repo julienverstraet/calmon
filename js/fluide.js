@@ -99,11 +99,15 @@
       };
     }
 
+    let credit = 0, depart = 0;
     function semer(pointeurs, dt) {
+      credit += profil.confort ? dt * 48 : 0;
+      const budget = Math.floor(credit);
+      credit -= budget;
       var base = Math.min(largeur, hauteur);
 
       for (var p = 0; p < pointeurs.length; p++) {
-        var pt = pointeurs[p];
+        var pt = pointeurs[(p + depart) % pointeurs.length];
         var dx = pt.x - pt.px, dy = pt.y - pt.py;
         var dist = Math.sqrt(dx * dx + dy * dy);
 
@@ -113,18 +117,25 @@
            immobile. */
         var nb = Math.min(14, 1 + Math.floor(dist / (base * 0.035)));
 
+        if (profil.confort) {
+          nb = Math.ceil((budget - p) / pointeurs.length);
+          if (p === pointeurs.length - 1) depart = (depart + budget) % pointeurs.length;
+          if (nb <= 0) continue;
+        }
         for (var i = 0; i < nb; i++) {
+          if (profil.confort && taches.length >= 96) taches.shift();
           if (taches.length >= MAX_TACHES) taches.shift();
           var t = nb > 1 ? i / (nb - 1) : 1;
           var vitessePointeur = dist / Math.max(dt, 1 / 240);
 
+          const facteur = profil.confort ? Math.min(.075, base * .23 / Math.max(1,vitessePointeur)) : .16;
           taches.push({
             x: pt.px + dx * t,
             y: pt.py + dy * t,
             /* La couleur suit le geste et non le hasard : la tache part dans
                le sens du doigt, à une fraction de sa vitesse. */
-            vx: (dx / Math.max(dt, 1 / 240)) * 0.16 + (Math.random() - 0.5) * base * 0.12,
-            vy: (dy / Math.max(dt, 1 / 240)) * 0.16 + (Math.random() - 0.5) * base * 0.12,
+            vx: (dx / Math.max(dt, 1 / 240)) * facteur + (Math.random() - 0.5) * base * 0.12,
+            vy: (dy / Math.max(dt, 1 / 240)) * facteur + (Math.random() - 0.5) * base * 0.12,
             r: base * (0.035 + Math.random() * 0.045),
             teinte: teinte,
             vie: 1,
@@ -158,7 +169,7 @@
         o.vy = o.vy * frein + d.y * force * dt;
         o.x += o.vx * dt * v;
         o.y += o.vy * dt * v;
-        o.r += o.r * dt * 0.22;            /* la tache s'étale en vieillissant */
+        o.r += o.r * dt * (profil.confort ? .10 : .22);            /* la tache s'étale en vieillissant */
         o.vie -= dt / Math.max(0.6, o.duree) * v;
         if (o.vie <= 0) taches.splice(i, 1);
       }
@@ -205,7 +216,7 @@
            Mesuré à l'usage : au-delà de six centièmes, un geste un peu long
            sature et la couleur devient une pâte opaque au lieu de rester un
            voile. */
-        ctxTrainee.globalAlpha = 0.055 * Math.min(1, b.vie * 1.6);
+        ctxTrainee.globalAlpha = (profil.confort ? Math.min(.035,dt * 1.4) : .055) * Math.min(1, b.vie * 1.6);
         ctxTrainee.drawImage(sprites[b.teinte], b.x - b.r, b.y - b.r, taille, taille);
       }
       ctxTrainee.globalAlpha = 1;
@@ -221,7 +232,9 @@
 
     function dessiner(ctx) {
       ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+      if (profil.confort) ctx.globalAlpha = Math.min(1, Math.max(0,4-repos));
       ctx.drawImage(trainee, 0, 0);
+      ctx.globalAlpha = 1;
     }
 
     function arreter() {

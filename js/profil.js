@@ -1,13 +1,4 @@
-/* profil.js — le profil sensoriel, partagé par les trois jouets.
-
-   Cinq réglages, communs à tous les jouets et non propres à chacun : c'est
-   beaucoup plus simple, et ça couvre la vraie variation. Celui de la
-   vibration n'apparaît que sur les appareils qui savent vibrer.
-
-   Le profil se règle une fois, pas pendant l'usage : manipuler des réglages
-   quand on est débordé est exactement le contraire du but. C'est pourquoi
-   app.js met le jouet en pause tant que ce panneau est ouvert — il ne
-   s'affiche jamais par-dessus un jouet en cours. */
+/* Profil commun aux cinq jeux. */
 (function (global) {
   'use strict';
 
@@ -45,7 +36,10 @@
     gris:   { h: 214, dh: 8, terne: true }
   };
 
+  // Conserver les préférences manuelles pendant que le mode les remplace.
+  var manuel = {};
   var profil = {
+    confort: true, verrouille: false,
     intensite: 'moyen',
     son: 'eteint',       /* éteint par défaut, toujours */
     vibration: false,    /* éteinte par défaut */
@@ -76,24 +70,35 @@
        pas. */
     var intensiteDefaut = mouvementReduit() ? 'lent' : 'moyen';
 
-    profil.intensite = valide(garde.intensite, ['lent', 'moyen', 'vif'], intensiteDefaut);
+    profil.confort = garde.confort !== false;
+    profil.verrouille = garde.verrouille === true;
+    manuel.intensite = valide(garde.intensite, ['lent', 'moyen', 'vif'], intensiteDefaut);
     profil.son       = valide(garde.son, ['eteint', 'doux', 'moyen'], 'eteint');
-    profil.couleurs  = valide(garde.couleurs, ['douces', 'vives'], 'douces');
+    manuel.couleurs  = valide(garde.couleurs, ['douces', 'vives'], 'douces');
     profil.teinte    = valide(garde.teinte, Object.keys(FAMILLES), 'toutes');
     profil.vibration = garde.vibration === true && Son.vibrationPossible();
-    profil.vitesse   = VITESSES[profil.intensite];
+    appliquer();
 
     Son.regler(profil.son);
     Son.reglerVibration(profil.vibration);
     return profil;
   }
 
+  function appliquer() {
+    profil.intensite = profil.confort ? 'lent' : manuel.intensite;
+    profil.couleurs = profil.confort ? 'douces' : manuel.couleurs;
+    profil.vitesse = VITESSES[profil.intensite];
+    document.documentElement.toggleAttribute('data-confort', profil.confort);
+    $('btn-theme').disabled = profil.verrouille;
+  }
+
   function enregistrer() {
     var ok = Memoire.ecrireObjet('profil', {
-      intensite: profil.intensite,
+      confort: profil.confort, verrouille: profil.verrouille,
+      intensite: manuel.intensite,
       son: profil.son,
       vibration: profil.vibration,
-      couleurs: profil.couleurs,
+      couleurs: manuel.couleurs,
       teinte: profil.teinte
     });
     $('etat-profil').textContent = ok ? '' : 'Réglages temporaires. La mémoire du navigateur est indisponible.';
@@ -159,7 +164,7 @@
   /* Ce qui, dans le profil, oblige un jouet à refaire ses palettes et ses
      vignettes. app.js s'en sert pour ne reconstruire que quand il le faut. */
   function signatureCouleurs() {
-    return profil.couleurs + '/' + profil.teinte;
+    return profil.confort + '/' + profil.couleurs + '/' + profil.teinte;
   }
 
   /* ---- Le panneau ---- */
@@ -172,6 +177,15 @@
   }
 
   function remplir() {
+    $('protection').hidden = !profil.verrouille;
+    $('options').hidden = profil.verrouille;
+    $('deverrouiller').hidden = false;
+    $('confirmation').hidden = true;
+    $('resume').textContent = (profil.confort ? 'Confort visuel activé' : 'Confort visuel désactivé')
+      + ' · Son ' + (profil.son === 'eteint' ? 'éteint' : profil.son) + '.';
+    $('confort').checked = profil.confort;
+    $('vitesse').hidden = $('saturation').hidden = profil.confort;
+    $('btn-essai').disabled = profil.son === 'eteint';
     cocher('intensite', profil.intensite);
     cocher('son', profil.son);
     cocher('couleurs', profil.couleurs);
@@ -188,29 +202,33 @@
 
   function surChangement(e) {
     var cible = e.target;
-    if (!cible || cible.tagName !== 'INPUT' || !cible.checked) return;
-
-    if (cible.name === 'intensite') {
-      profil.intensite = cible.value;
-      profil.vitesse = VITESSES[profil.intensite];
+    if (profil.verrouille || !cible || cible.tagName !== 'INPUT') return;
+    if (cible.id === 'confort') {
+      profil.confort = cible.checked;
+    } else if (!cible.checked) {
+      return;
+    } else if (cible.name === 'intensite') {
+      manuel.intensite = cible.value;
     } else if (cible.name === 'son') {
       profil.son = cible.value;
       /* Le geste qui coche « doux » est lui-même le geste qui autorise le
          son : c'est le bon moment pour réveiller le contexte audio. */
-      Son.reveiller();
+      if (profil.son !== 'eteint') Son.reveiller();
       Son.regler(profil.son);
     } else if (cible.name === 'vibration') {
       profil.vibration = (cible.value === 'oui');
       Son.reglerVibration(profil.vibration);
       if (profil.vibration) Son.vibrer(14);   /* un aperçu, une seule fois */
     } else if (cible.name === 'couleurs') {
-      profil.couleurs = cible.value;
+      manuel.couleurs = cible.value;
     } else if (cible.name === 'teinte') {
       profil.teinte = cible.value;
     } else {
       return;
     }
 
+    appliquer();
+    remplir();
     enregistrer();
     if (auChangement) auChangement(profil);
   }
@@ -218,6 +236,7 @@
   function ouvrir() {
     remplir();
     $('panneau-profil').showModal();
+    document.querySelector('.panneau-corps').scrollTop = 0;
   }
 
   function brancher(quand) {
@@ -225,18 +244,22 @@
 
     var panneau = $('panneau-profil');
     panneau.addEventListener('change', surChangement);
-    $('profil-calme').addEventListener('click', function () {
-      profil.intensite = 'lent';
-      profil.vitesse = VITESSES.lent;
-      profil.son = 'eteint';
-      profil.vibration = false;
-      profil.couleurs = 'douces';
-      Son.regler('eteint');
-      Son.reglerVibration(false);
+    function verrouiller(oui) {
+      profil.verrouille = oui;
+      appliquer();
       remplir();
-      if (enregistrer()) $('etat-profil').textContent = 'Réglages calmes appliqués aux cinq jeux.';
-      if (auChangement) auChangement(profil);
-    });
+      enregistrer();
+      panneau.querySelector('.panneau-corps').scrollTop = 0;
+      $('btn-fermer-profil').focus();
+    }
+    $('verrouiller').onclick = function () { verrouiller(true); };
+    $('deverrouiller').onclick = function () {
+      this.hidden = true;
+      $('confirmation').hidden = false;
+      $('annuler').focus();
+    };
+    $('annuler').onclick = function () { remplir(); $('deverrouiller').focus(); };
+    $('confirmer').onclick = function () { verrouiller(false); };
 
     $('btn-essai').addEventListener('click', function () {
       /* Si le son est éteint, l'essai ne doit pas le rallumer en douce : on
