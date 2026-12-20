@@ -532,3 +532,6 @@ dialog.panneau[open] { display: flex; flex-direction: column; }
 @media (prefers-reduced-motion: reduce) {
   .btn:active, .btn-entete:active, .lien-compass:active { transform: none; }
 }
+
+.btn-entete { min-width:44px; min-height:44px; }
+#profil-calme { min-height:44px; margin-block:8px; }

@@ -89,13 +89,15 @@
   }
 
   function enregistrer() {
-    Memoire.ecrireObjet('profil', {
+    var ok = Memoire.ecrireObjet('profil', {
       intensite: profil.intensite,
       son: profil.son,
       vibration: profil.vibration,
       couleurs: profil.couleurs,
       teinte: profil.teinte
     });
+    $('etat-profil').textContent = ok ? '' : 'Réglages temporaires. La mémoire du navigateur est indisponible.';
+    return ok;
   }
 
   function courant() { return profil; }
@@ -218,6 +220,18 @@
 
     var panneau = $('panneau-profil');
     panneau.addEventListener('change', surChangement);
+    $('profil-calme').addEventListener('click', function () {
+      profil.intensite = 'lent';
+      profil.vitesse = VITESSES.lent;
+      profil.son = 'eteint';
+      profil.vibration = false;
+      profil.couleurs = 'douces';
+      Son.regler('eteint');
+      Son.reglerVibration(false);
+      remplir();
+      if (enregistrer()) $('etat-profil').textContent = 'Réglages calmes appliqués aux trois jouets.';
+      if (auChangement) auChangement(profil);
+    });
 
     $('btn-essai').addEventListener('click', function () {
       /* Si le son est éteint, l'essai ne doit pas le rallumer en douce : on
