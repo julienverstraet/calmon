@@ -94,7 +94,7 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 
-html, body { height: 100%; }
+html { height: 100%; overflow: hidden; overscroll-behavior: none; }
 
 body {
   margin: 0;
@@ -109,7 +109,9 @@ body {
      d'un geste continu, un défilement — même d'un pixel — casse le jouet.
      overscroll-behavior coupe en plus le rebond élastique et le
      « tirer pour recharger » des navigateurs mobiles. */
-  height: 100svh;
+  position: fixed;
+  inset: 0 0 auto;
+  height: var(--hauteur-visible, 100%);
   display: flex;
   flex-direction: column;
   overflow: hidden;
