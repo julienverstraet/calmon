@@ -297,9 +297,9 @@
 
   function majBoutonTheme() {
     var clair = themeActuel() === 'clair';
-    $('icone-soleil').hidden = clair;      /* on montre l'icône du thème vers
+    $('icone-soleil').toggleAttribute('hidden', clair);      /* on montre l'icône du thème vers
                                               lequel on irait */
-    $('icone-lune').hidden = !clair;
+    $('icone-lune').toggleAttribute('hidden', !clair);
     $('btn-theme').setAttribute('aria-label',
       clair ? 'Passer en thème sombre' : 'Passer en thème clair');
     var meta = document.querySelector('meta[name="theme-color"]');
@@ -414,7 +414,7 @@
     planifier();
 
     document.addEventListener('visibilitychange', function () {
-      pause(document.hidden || panneau.open);
+      pause(document.hidden || panneau.open || $('suite-about').open);
     });
 
     var prochainTheme = 0;
@@ -440,6 +440,8 @@
        s'affichent jamais par-dessus un jouet en cours, et on ne manipule pas
        des réglages d'une main pendant qu'on joue de l'autre. */
     var panneau = $('panneau-profil');
+    $('suite-about').addEventListener('suite-open', function () { pause(true); });
+    $('suite-about').addEventListener('close', function () { pause(document.hidden || panneau.open); });
     $('btn-profil').addEventListener('click', function () {
       pause(true);
       Profil.ouvrir();
