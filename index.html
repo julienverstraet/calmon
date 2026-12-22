@@ -1,285 +1,36 @@
 <!doctype html>
-<html lang="fr" data-suite="calmon">
+<html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1D2733">
-<meta name="description" content="Calm'On : cinq jeux sensoriels à toucher. Rien à installer, aucun compte, aucune donnée qui sort de l'appareil, aucune publicité.">
-<title>Calm'On</title>
-<!-- Logo de Calm'On dans l'onglet : un SVG en ligne, donc pas de fichier à
-     charger et un rendu net à toutes les tailles. Il fonctionne aussi au
-     double-clic, en file://, où un fichier d'icône séparé peut être refusé. -->
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20class%3D%22app-logo%22%20viewBox%3D%220%200%2032%2032%22%20aria-hidden%3D%22true%22%20focusable%3D%22false%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g-calmon-carte%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%234A6E99%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23A8C4DE%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cg%20id%3D%22logo-calmon%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%229%22%20fill%3D%22url(%23g-calmon-carte)%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%229.3%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22M9.8%2021.4%20Q16%2013.2%2022.2%2021.4%20Z%22%20fill%3D%22%234A6E99%22%2F%3E%3Ccircle%20cx%3D%2213.2%22%20cy%3D%2210.4%22%20r%3D%22.95%22%20fill%3D%22%234A6E99%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%228.6%22%20r%3D%221.05%22%20fill%3D%22%234A6E99%22%2F%3E%3Ccircle%20cx%3D%2218.9%22%20cy%3D%2210.9%22%20r%3D%22.9%22%20fill%3D%22%234A6E99%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
-
-<!-- « Ajouter à l'écran d'accueil » : en mode autonome, la page s'ouvre sans
-     aucun habillage de navigateur. C'est le seul chemin vers le plein écran
-     sur iPhone, où requestFullscreen n'existe pas. Ce n'est pas une
-     installation : rien ne passe par un magasin, et l'application marche à
-     l'identique sans ce raccourci. -->
-<link rel="manifest" href="manifeste.webmanifest?v=9">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Calm'On">
-<link rel="apple-touch-icon" href="icone-180.png?v=9">
-
-<!-- Le numéro de version force le navigateur à recharger le fichier quand il
-     change, au lieu de garder celui qu'il a en cache. GitHub Pages sert les
-     fichiers avec Cache-Control: max-age=600 : sans ce numéro, une mise en
-     ligne s'affiche cassée pendant dix minutes pour qui a déjà visité le site.
-     Même numéro sur la feuille de style et sur tous les scripts, en bas de
-     page : à incrémenter partout d'un coup à chaque mise en ligne, comme
-     dans Pictool, Com'On et Time'On. -->
-<link rel="stylesheet" href="css/app.css?v=9">
-<link rel="stylesheet" href="suite.css?v=1">
+<meta name="description" content="Com’Pass a changé d’adresse. Le nouveau site est suite-compass.github.io.">
+<title>Com’Pass a changé d’adresse</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23A73A64%22%2F%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%236B4FD0%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2352C6EA%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%229%22%20fill%3D%22url(%23g)%22%2F%3E%3Cpath%20d%3D%22M11.5%2022.3%20L9%2028.8%20L16.3%2023.4%20Z%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2214.8%22%20r%3D%229.3%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22M20.24%2010.56%20L17.48%2016.28%20L14.52%2013.32%20Z%22%20fill%3D%22%23ED8B00%22%2F%3E%3Cpath%20d%3D%22M11.76%2019.04%20L17.48%2016.28%20L14.52%2013.32%20Z%22%20fill%3D%22%231C9C4D%22%2F%3E%3C%2Fsvg%3E">
+<style>
+:root{color-scheme:light dark;--fond:#eef1f6;--encre:#1d2733;--doux:#4d5c70}
+@media(prefers-color-scheme:dark){:root{--fond:#1d2733;--encre:#fff;--doux:#b9c6d6}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:var(--fond);color:var(--encre);
+  font:18px/1.45 "Segoe UI",system-ui,sans-serif;text-align:center;
+  padding:max(20px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+main{max-width:620px}
+svg{width:clamp(72px,16vmin,112px);height:auto}
+h1{margin:16px 0 8px;font-size:clamp(28px,6vmin,44px);line-height:1.15}
+p{margin:0;color:var(--doux)}
+a{display:inline-block;margin:26px 0 14px;padding:16px 30px;border-radius:14px;background:#6b4fd0;color:#fff;
+  font-size:21px;font-weight:700;text-decoration:none}
+a:hover{background:#5a40ba}
+a:focus-visible{outline:4px solid #ed8b00;outline-offset:3px}
+.adresse{font-weight:600;color:var(--encre)}
+</style>
 </head>
 <body>
-<dialog class="suite-dialog" id="suite-about" aria-labelledby="suite-title">
-  <div class="suite-heading"><svg class="app-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><defs><linearGradient id="about-g-calmon-carte" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4A6E99"/><stop offset="1" stop-color="#A8C4DE"/></linearGradient></defs><g id="about-logo-calmon"><rect width="32" height="32" rx="9" fill="url(#about-g-calmon-carte)"/><circle cx="16" cy="16" r="9.3" fill="#fff"/><path d="M9.8 21.4 Q16 13.2 22.2 21.4 Z" fill="#4A6E99"/><circle cx="13.2" cy="10.4" r=".95" fill="#4A6E99"/><circle cx="16" cy="8.6" r="1.05" fill="#4A6E99"/><circle cx="18.9" cy="10.9" r=".9" fill="#4A6E99"/></g></svg><h2 id="suite-title">Calm’On</h2><button class="suite-close" type="button" aria-label="Fermer" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
-  <p>Choisis un jeu sensoriel et touche l’écran pour faire bouger le sable, les bulles, le fluide, les ondes ou les fleurs. Il n’y a ni score ni limite de temps.</p>
-  <p>Conçu par Julien, éducateur spécialisé, avec l’assistance de Claude (Anthropic) et de ChatGPT (OpenAI).</p>
-</dialog>
-
-<!-- ===== En-tête : tout ce qui s'adresse à celui qui prépare, en haut, en
-     retrait de la zone du pouce. Le jouet, lui, occupe tout le reste. ===== -->
-<header class="entete suite-bar">
-  <div class="suite-name"><svg class="app-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><defs><linearGradient id="g-calmon-carte" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4A6E99"/><stop offset="1" stop-color="#A8C4DE"/></linearGradient></defs><g id="logo-calmon"><rect width="32" height="32" rx="9" fill="url(#g-calmon-carte)"/><circle cx="16" cy="16" r="9.3" fill="#fff"/><path d="M9.8 21.4 Q16 13.2 22.2 21.4 Z" fill="#4A6E99"/><circle cx="13.2" cy="10.4" r=".95" fill="#4A6E99"/><circle cx="16" cy="8.6" r="1.05" fill="#4A6E99"/><circle cx="18.9" cy="10.9" r=".9" fill="#4A6E99"/></g></svg><span>Calm’On</span></div>
-
-  <!-- Com'Pass : l'accueil de la suite, d'où l'on atteint aussi les trois
-       autres applications. Le title dit où le lien emmène. -->
-  <div class="suite-nav"><a class="lien-compass" href="https://julienverstraet.github.io/" aria-label="Com’Pass, accueil des applications" title="Retour à Com’Pass"><svg class="app-logo" aria-hidden="true" viewBox="0 0 32 32" focusable="false"><defs><linearGradient id="g-compass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A73A64"/><stop offset=".5" stop-color="#6B4FD0"/><stop offset="1" stop-color="#52C6EA"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#g-compass)"/><path d="M11.5 22.3 L9 28.8 L16.3 23.4 Z" fill="#fff"/><circle cx="16" cy="14.8" r="9.3" fill="#fff"/><path d="M20.24 10.56 L17.48 16.28 L14.52 13.32 Z" fill="#ED8B00"/><path d="M11.76 19.04 L17.48 16.28 L14.52 13.32 Z" fill="#1C9C4D"/></svg><span>Com’Pass</span></a><button type="button" class="suite-info" id="suite-info" aria-haspopup="dialog" aria-controls="suite-about" aria-label="À propos" title="À propos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7v.3M10 11h2v6m-2 0h4"/></svg><span>À propos</span></button><button type="button" class="btn-entete" id="btn-theme" aria-label="Passer en thème clair">
-    <svg id="icone-soleil" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" focusable="false">
-      <circle cx="12" cy="12" r="4.6" fill="currentColor"/>
-      <path d="M12 1.6v3.1M12 19.3v3.1M1.6 12h3.1M19.3 12h3.1M4.7 4.7l2.2 2.2M17.1 17.1l2.2 2.2M19.3 4.7l-2.2 2.2M6.9 17.1l-2.2 2.2"
-            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-    </svg>
-    <svg id="icone-lune" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" focusable="false" hidden>
-      <path d="M20.5 15.2A9 9 0 0 1 8.8 3.5a9 9 0 1 0 11.7 11.7Z" fill="currentColor"/>
-    </svg>
-  </button></div>
-
-
-
-  <!-- Plein écran : masqué là où il ne marche pas, plutôt qu'offert sans
-       effet. Sur iPhone, document.fullscreenEnabled renvoie false — Safari
-       n'y autorise le plein écran que pour les vidéos. Le chemin de
-       remplacement y est « ajouter à l'écran d'accueil ». -->
-  <button type="button" class="btn-entete" id="btn-plein" aria-label="Plein écran" hidden>
-    <svg id="icone-plein" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" focusable="false">
-      <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"
-            fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-    <svg id="icone-reduit" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" focusable="false" hidden>
-      <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"
-            fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-  </button>
-
-  <!-- Accès au profil sensoriel : discret, mais jamais sous 24 × 24 px. -->
-  <button type="button" class="btn-entete" id="btn-profil" aria-label="Réglages">
-    <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" focusable="false">
-      <!-- Des curseurs de réglage, pas une roue dentée : à côté du soleil du
-           bouton de thème, une roue dentée se confond avec lui à cette taille. -->
-      <path d="M3.4 7.5h8.2M16.8 7.5h3.8M3.4 16.5h3.8M12.4 16.5h8.2"
-            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-      <circle cx="14.2" cy="7.5" r="2.6" fill="currentColor"/>
-      <circle cx="9.8" cy="16.5" r="2.6" fill="currentColor"/>
-    </svg>
-  </button>
-</header>
-
-<!-- ===== Le sélecteur de jouets =====
-     Discret, permanent, et toujours au même endroit dans les cinq jeux :
-     même geste à chaque fois. Il est ici, loin de la zone de jeu, pour ne pas
-     être touché par accident en plein geste.
-
-     Son contenu est construit par app.js à partir du registre des jouets, et
-     chaque vignette est dessinée par le jouet lui-même : ainsi un quatrième
-     jouet ne coûte toujours qu'un fichier, et aucune icône n'est
-     téléchargée. ===== -->
-<nav class="jouets" id="jouets" aria-label="Choisir un jouet"></nav>
-
-<main class="scene">
-  <!-- Un canvas n'est pas lisible par un lecteur d'écran, et il n'y a rien à
-       y lire. On lui donne un nom qui décrit ce que c'est, et on ne prétend
-       pas le rendre navigable. Le nom est mis à jour à chaque changement de
-       jouet par app.js. -->
-  <canvas id="toile" role="img" aria-label="Zone de jeu"></canvas>
-  <label id="maree" hidden>Marée haute <input type="checkbox" id="niveau" role="switch"></label>
+<main>
+  <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><defs><linearGradient id="g-compass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A73A64"/><stop offset=".5" stop-color="#6B4FD0"/><stop offset="1" stop-color="#52C6EA"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#g-compass)"/><path d="M11.5 22.3 L9 28.8 L16.3 23.4 Z" fill="#fff"/><circle cx="16" cy="14.8" r="9.3" fill="#fff"/><path d="M20.24 10.56 L17.48 16.28 L14.52 13.32 Z" fill="#ED8B00"/><path d="M11.76 19.04 L17.48 16.28 L14.52 13.32 Z" fill="#1C9C4D"/></svg>
+  <h1>Com’Pass a changé d’adresse</h1>
+  <p>Les créations faites ici ne sont pas copiées sur le nouveau site.</p>
+  <a href="https://suite-compass.github.io/calmon/">Ouvrir le nouveau site</a>
+  <p class="adresse">suite-compass.github.io</p>
 </main>
-
-<!-- ===== Le profil sensoriel =====
-     Quatre réglages sensoriels et une famille de teintes, communs aux trois
-     jouets. On les règle une fois, avant de tendre l'appareil — jamais
-     pendant l'usage.
-
-     Chaque choix porte une image autant qu'un mot : le panneau doit pouvoir
-     se lire sans savoir lire. Les images sont dessinées ici, en SVG, et non
-     téléchargées. ===== -->
-<dialog class="panneau" id="panneau-profil" aria-label="Réglages">
-  <div class="panneau-corps">
-    <div class="ligne-titre">
-      <h2>Réglages</h2>
-      <button id="btn-fermer-profil" type="button" class="btn">Fermer</button>
-    </div>
-    <p id="etat-profil" role="status"></p>
-    <section id="protection" hidden>
-      <h3>Réglages verrouillés</h3>
-      <p class="aide" id="resume"></p>
-      <button type="button" class="btn" id="deverrouiller">Déverrouiller</button>
-      <div id="confirmation" hidden>
-        <p>Autoriser les modifications ?</p>
-        <button type="button" class="btn" id="annuler">Annuler</button>
-        <button type="button" class="btn" id="confirmer">Confirmer</button>
-      </div>
-    </section>
-    <div id="options">
-    <div class="confort">
-      <label for="confort">Confort visuel
-        <input id="confort" type="checkbox" role="switch" aria-describedby="aide-confort">
-      </label>
-      <p class="aide" id="aide-confort">Mouvements lents, couleurs douces et contraste réduit dans les cinq jeux.</p>
-    </div>
-    <fieldset class="groupe" id="vitesse">
-      <legend>Intensité</legend>
-      <div class="segments" id="seg-intensite">
-        <label><input type="radio" name="intensite" value="lent"><span>
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path d="M10 7l4 5-4 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>lent</span></label>
-        <label><input type="radio" name="intensite" value="moyen"><span>
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path d="M6 7l4 5-4 5M14 7l4 5-4 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>moyen</span></label>
-        <label><input type="radio" name="intensite" value="vif"><span>
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path d="M3 7l4 5-4 5M11 7l4 5-4 5M19 7l4 5-4 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>vif</span></label>
-      </div>
-    </fieldset>
-
-    <fieldset class="groupe">
-      <legend>Son</legend>
-      <div class="segments" id="seg-son">
-        <label><input type="radio" name="son" value="eteint"><span>
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path d="M4 9.5h3.2L11.5 6v12L7.2 14.5H4z" fill="currentColor"/>
-            <path d="M15 9.5l5 5M20 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          </svg>éteint</span></label>
-        <label><input type="radio" name="son" value="doux"><span>
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path d="M4 9.5h3.2L11.5 6v12L7.2 14.5H4z" fill="currentColor"/>
-            <path d="M15 9.6a3.6 3.6 0 0 1 0 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          </svg>doux</span></label>
-        <label><input type="radio" name="son" value="moyen"><span>
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path d="M4 9.5h3.2L11.5 6v12L7.2 14.5H4z" fill="currentColor"/>
-            <path d="M15 9.6a3.6 3.6 0 0 1 0 4.8M18.2 7a7.4 7.4 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          </svg>moyen</span></label>
-      </div>
-      <div class="essai">
-        <button type="button" class="btn" id="btn-essai">
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path d="M8 5l12 7-12 7z" fill="currentColor"/>
-          </svg>Écouter un essai
-        </button>
-      </div>
-      <p class="aide">
-        Vérifie le volume de l’appareil avant l’essai, surtout au casque.
-      </p>
-    </fieldset>
-
-    <!-- Masqué sur les appareils qui ne vibrent pas, plutôt qu'offert sans
-         effet : navigator.vibrate n'existe pas sur iPhone. -->
-    <fieldset class="groupe" id="groupe-vibration" hidden>
-      <legend>Vibration</legend>
-      <div class="segments" id="seg-vibration">
-        <label><input type="radio" name="vibration" value="non"><span>
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <rect x="8.6" y="3.4" width="6.8" height="17.2" rx="1.8" fill="currentColor"/>
-            <path d="M4.5 4.5l15 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          </svg>éteinte</span></label>
-        <label><input type="radio" name="vibration" value="oui"><span>
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <rect x="8.6" y="3.4" width="6.8" height="17.2" rx="1.8" fill="currentColor"/>
-            <path d="M5.6 9.4v5.2M2.6 8v8M18.4 9.4v5.2M21.4 8v8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
-          </svg>allumée</span></label>
-      </div>
-      <p class="aide">Une impulsion au premier contact ou quand une bulle éclate.</p>
-    </fieldset>
-
-    <fieldset class="groupe" id="saturation">
-      <legend>Couleurs</legend>
-      <div class="segments" id="seg-couleurs">
-        <label><input type="radio" name="couleurs" value="douces"><span>
-          <i class="pastille p-douces" aria-hidden="true"></i>douces</span></label>
-        <label><input type="radio" name="couleurs" value="vives"><span>
-          <i class="pastille p-vives" aria-hidden="true"></i>vives</span></label>
-      </div>
-    </fieldset>
-
-    <!-- Pas un sélecteur de couleur : une famille à imposer. Une couleur peut
-         compter énormément pour quelqu'un, au point de décider si l'objet lui
-         est utilisable ou non ; mais la doser au curseur serait un travail, et
-         ce n'est pas ce qu'on demande ici.
-
-         Chaque choix porte sa couleur, pas seulement son nom : c'est le seul
-         réglage dont l'image dit tout, et il doit être utilisable par
-         quelqu'un qui ne lit pas. -->
-    <fieldset class="groupe">
-      <legend>Teinte</legend>
-      <div class="segments segments-teinte" id="seg-teinte">
-        <label><input type="radio" name="teinte" value="toutes"><span>
-          <i class="pastille t-toutes" aria-hidden="true"></i>toutes</span></label>
-        <label><input type="radio" name="teinte" value="bleu"><span>
-          <i class="pastille t-bleu" aria-hidden="true"></i>bleu</span></label>
-        <label><input type="radio" name="teinte" value="vert"><span>
-          <i class="pastille t-vert" aria-hidden="true"></i>vert</span></label>
-        <label><input type="radio" name="teinte" value="jaune"><span>
-          <i class="pastille t-jaune" aria-hidden="true"></i>jaune</span></label>
-        <label><input type="radio" name="teinte" value="orange"><span>
-          <i class="pastille t-orange" aria-hidden="true"></i>orange</span></label>
-        <label><input type="radio" name="teinte" value="rose"><span>
-          <i class="pastille t-rose" aria-hidden="true"></i>rose</span></label>
-        <label><input type="radio" name="teinte" value="violet"><span>
-          <i class="pastille t-violet" aria-hidden="true"></i>violet</span></label>
-        <label><input type="radio" name="teinte" value="gris"><span>
-          <i class="pastille t-gris" aria-hidden="true"></i>gris</span></label>
-      </div>
-
-      <!-- Les cinq vignettes, redessinées à chaque changement : on voit la
-           couleur avant de refermer le panneau, et non après. Rempli par
-           app.js, comme le sélecteur, pour qu'un quatrième jouet s'y ajoute
-           tout seul. -->
-      <div class="apercu" id="apercu-teinte" aria-hidden="true"></div>
-      <p class="aide">
-        La teinte choisie s’applique aux cinq jeux.
-      </p>
-    </fieldset>
-
-    <button class="btn" type="button" id="verrouiller">Verrouiller les réglages</button>
-    <p class="aide">Le verrouillage empêche les changements accidentels de réglages et de thème. Les cinq jeux restent accessibles.</p>
-    <p class="note">Le confort visuel ne garantit pas l’absence de risque en cas de photosensibilité.</p>
-    </div>
-  </div>
-</dialog>
-
-<script src="js/memoire.js?v=9"></script>
-<script src="js/son.js?v=9"></script>
-<script src="js/profil.js?v=9"></script>
-<script src="js/sable.js?v=9"></script>
-<script src="js/bulles.js?v=9"></script>
-<script src="js/fluide.js?v=9"></script>
-<script src="js/nature.js?v=9"></script>
-<script src="js/app.js?v=10"></script>
-<script>
-(function () {
-  const panel = document.getElementById('suite-about');
-  document.getElementById('suite-info').addEventListener('click', function () {
-    panel.showModal();
-    panel.dispatchEvent(new Event('suite-open'));
-  });
-  panel.querySelector('.suite-close').addEventListener('click', function () { panel.close(); });
-})();
-</script>
 </body>
 </html>
